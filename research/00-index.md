@@ -1,5 +1,7 @@
 # AS Adventurer CutieLab v1.0.0 — Research Index
 
+> **Reconciled 2026-12-16** against the independent audit in `~/Documents/GitHub/angelsword-rs/audit/`. Every audit finding (AUD-H1…H3, AUD-M1…M11, AUD-L1…L16, AUD-I1…I7, discrepancies D-1…D-8) was independently re-verified against primary evidence; dispositions are in `reconciliation/finding-dispositions.md`. Corrections below are marked inline where they change a prior claim.
+
 Reference root (immutable, read-only): `~/Downloads/AS_Adventurer_CutieLab_v1.0.0_Windows_x64`
 Reference-relative paths below are relative to this root.
 
@@ -27,7 +29,7 @@ Research workspace (outside reference root):
 | MediaPipe runtime | `.../assets/mediapipe/face_landmarker.task`, `wasm/vision_wasm_internal.{js,wasm}` | Offline face tracking models | Third-party (Google) |
 | Scene backdrop | `.../assets/scene/bg_0*.png` (5 layers) | "Cozy Street" parallax backdrop | First-party (assets) |
 | Branding | `.../assets/branding/*.png` | Logos | First-party |
-| ws module | `resources/extracted/node_modules/ws/` | WebSocket server (package.json says ^8.18.0) | Third-party |
+| ws module | `resources/extracted/node_modules/ws/` | WebSocket server (package.json declares ^8.18.0; **bundled version is 8.23.1** — `node_modules/ws/package.json`, Verified) | Third-party |
 | Spout bridge script | `resources/scripts/spout_sender.py` | Stdin-framed → Spout2 sender (Python 3) | First-party |
 | Spout frozen exe | `resources/spout_sender/spout_sender.exe` + `_internal/` | PyInstaller onedir freeze (Python 3.12) of the bridge | First-party wrapper + third-party libs |
 | SpoutGL | `resources/spout_sender/_internal/SpoutGL/` | Spout2 Python wrapper 0.1.2 (BSD-3, Jason Lai) | Third-party |
@@ -47,9 +49,11 @@ Research workspace (outside reference root):
 | 09 | Frame output & Spout | ✅ Complete (end-to-end protocol recovered) |
 | 10 | Interface & workflows | ✅ Complete (all control groups, workflows, status surface) |
 | 11 | Runtime & resources | ✅ Complete |
-| 12 | Observed defects | ✅ Complete (19 observations; #14 corrected in place) |
-| 13 | Unresolved findings | ✅ Complete (7 open, 1 closed) |
-| 14 | Research summary | ✅ Complete |
+| 12 | Observed defects | ✅ Complete (19 observations; #14 corrected in place; #1/#5/#7/#11 corrected during reconciliation) |
+| 13 | Unresolved findings | ✅ Reconciled (items 1–2 re-adjudicated with audit evidence; numbering gap fixed) |
+| 14 | Research summary | ✅ Reconciled (spring count, transport wording, equivalence claim corrected) |
+
+All milestone statuses are **source-complete**, not behavior-complete: the procedural mouth shader is *recovered as source* but its visual/runtime completeness was not demonstrated (audit D-8/I7) — see `reconciliation/unresolved-findings.md`.
 
 Renderer bundle read status: `index-DvIjVhCJ.js` read **end-to-end** (beautified lines 1–9,026). `mediapipe-lazy-*.js` / `three-vendor-*.js` treated as vendor code; skimmed only where needed to establish first-party behavior (MediaPipe options, three revision).
 
@@ -74,18 +78,23 @@ Renderer bundle read status: `index-DvIjVhCJ.js` read **end-to-end** (beautified
 - `resources/extracted/` ≡ `resources/app.asar` byte-for-byte (Verified, automated comparison of all 79 entries).
 - Electron 45.7.0, Chromium 156.0.8078.129 (Verified, strings in launcher exe).
 - three.js r172 (Verified, `revision: "172"` in vendor chunk).
-- `spout_sender.exe` = PyInstaller onedir bundle, Python 3.12 (Verified, PyInstaller cookie: `pkglen=1342904, toc=1342368, toclen=448, pyver=312`, pylib `python312.dll`); embedded PYZ module table contains entry module `spout_sender` plus `SpoutGL`, `SpoutGL.enums`, `SpoutGL.helpers` and stdlib (Verified by string table extraction from the archive TOC region).
-- Spout frame protocol magic: `0x43544C42` ("CTLB" frame), `0x4354434D` ("CTCM" command) (Verified, main.cjs + spout_sender.py agree).
+- `spout_sender.exe` = PyInstaller onedir bundle, Python 3.12 (Verified, PyInstaller cookie: `pkglen=1342904, toc=1342368, toclen=448, pyver=312`, pylib `python312.dll`). **Corrected during reconciliation (audit AUD-L4, re-verified against `audit/artifacts/pyz_toc.txt`):** `spout_sender` is **not** a PYZ module — the PYZ contains 112 modules (`SpoutGL`, `SpoutGL.enums`, `SpoutGL.helpers` + ~109 stdlib/bootloader); `spout_sender` itself is a **CArchive top-level entry** (typeFlag `s`, stored size 6,179 B). The earlier "PYZ contains spout_sender" claim was a string-scan false attribution.
+- Spout frame protocol magic (harmonized labeling, audit D-3): frame packets use `0x43544C42` (little-endian wire bytes `42 4C 54 43`, big-endian ASCII reading "CTLB"), command packets use `0x4354434D` (LE wire bytes `4D 43 54 43` = "MCTC", big-endian ASCII reading "CTCM") (Verified, main.cjs:74–75 + spout_sender.py agree). Hex constants + LE wire bytes are canonical; "CTLB"/"CTCM" are convenience labels only.
+- Bundled `@mediapipe/tasks-vision` version string `"1.3.0"` located in the lazy chunk (`mediapipe.beauty.js:3154`), consistent with the `^1.3.0` declaration (reconciled; closes tracker item 2).
+- `ws` bundled version 8.23.1 (`node_modules/ws/package.json`, Verified) — reconciled addition (audit AUD-I1).
+- Frozen-helper equivalence: frozen `spout_sender` bytecode vs `scripts/spout_sender.py` re-compared during reconciliation via audit artifacts (host 3.14 interpreter): identical function sets and code-object names, protocol magics present; **residual constant-level differences** (frozen-only scalars 16/80/64/4 vs live-only 2; a 10-string tuple difference in `main`'s stats-dict keys, only partially resolvable without a 3.12 disassembler). Equivalence holds at name/structure level; full bytecode identity remains qualified (see `reconciliation/finding-dispositions.md`).
 
 ## Unresolved findings tracker
 
-See `13-unresolved-findings.md`. Open items:
-1. Whether the frozen `spout_sender.exe` bytecode is byte-identical to `scripts/spout_sender.py` (Inferred: same source/protocol; not decompiled).
-2. MediaPipe `@mediapipe/tasks-vision` exact version (package.json says ^1.3.0; bundle version string not located).
-3. Stray 0-byte file under `resources/` (origin unknown).
-4. MediaPipe `face_landmarker.task` model variant/revision provenance.
-5. Security-audit tags `[H-1]…[L-4]` in main.cjs comments — audit document not shipped.
-6. Python-vs-PowerShell ZIP-extraction path taken on typical user machines (machine-dependent).
+See `13-unresolved-findings.md` and `reconciliation/unresolved-findings.md`. Open items after reconciliation:
+1. Frozen `spout_sender.exe` bytecode vs `scripts/spout_sender.py` — **partially resolved**: name/structure/protocol equivalence Verified at the code-object level; full opcode-level identity still Unresolved (no 3.12 disassembler; residual scalar differences unexplained).
+2. ~~MediaPipe `@mediapipe/tasks-vision` exact version~~ — **Resolved**: `"1.3.0"` string located in `mediapipe.beauty.js:3154` (independently confirmed).
+3. Stray 0-byte file under `resources/` — filename now characterized as the single byte `0x1B` (ESC); origin still unknown.
+4. MediaPipe `face_landmarker.task` model variant/revision provenance — unchanged (Unresolved).
+5. Security-audit tags `[H-1]…[L-4]` in main.cjs comments — audit document not shipped (Unresolved).
+6. Python-vs-PowerShell ZIP-extraction path taken on typical user machines (machine-dependent; Unresolved).
 7. All dynamic/runtime claims remain source-derived (no execution performed; out of scope).
+8. **New (reconciled):** semantics of the boolean argument in `SpoutGL.Sender.sendImage(...)` (`invert` position) — pybind11 signature not statically recoverable from `_spoutgl.cp312-win_amd64.pyd`; the end-to-end frame-orientation claim is therefore Partially-Unresolved (audit AUD-M6).
+9. **New (reconciled):** row/column-major interpretation of MediaPipe `facialTransformationMatrixes[0].data` (the Eigen column-major assumption is not attested in-distribution); the angle *assignments* hold as written for either layout reading, but the physical yaw/pitch/roll correspondence does not (audit AUD-H1 nuance).
 
 Closed: former item "40th unreferenced part PNG" — corrected; parts/ matches manifest 1:1 (docs 04 §6, 12 #14, 13 #4).

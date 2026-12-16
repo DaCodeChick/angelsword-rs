@@ -1,7 +1,7 @@
 # 01 — Distribution Inventory
 
 All paths reference-relative to `~/Downloads/AS_Adventurer_CutieLab_v1.0.0_Windows_x64`.
-Full byte-level listing: `work/analysis/inventory_full.txt`; asar table: `work/analysis/asar_files.json`.
+Full byte-level listing: `work/analysis/inventory_full.txt` — **regenerated during reconciliation** (audit AUD-M10, confirmed: the original listing had only 132 lines and zero `locales/` entries, while the distribution contains 187 files; the regenerated listing covers all 187 files / 452,242,169 bytes, with a provenance header; the original is recoverable from Git history at HEAD `bceba53`). asar table: `work/analysis/asar_files.json`.
 
 ## 1. Top level (Electron distribution root)
 
@@ -28,12 +28,12 @@ Full byte-level listing: `work/analysis/inventory_full.txt`; asar table: `work/a
 | `icon.ico` | 55,882 B | App/window icon (`main.cjs` ICON_PATH) |
 | `scripts/spout_sender.py` | ~9 KB | Python Spout2 sender fallback (used only when the frozen exe is absent — see doc 09) |
 | `spout_sender/spout_sender.exe` | 1,712,568 B | PyInstaller onedir freeze of the Spout sender (Python 3.12, console subsystem) |
-| `spout_sender/_internal/` | 18 MB | PyInstaller payload: `python312.dll`, 10 CPython `.pyd` extension modules (`_bz2, _ctypes, _decimal, _hashlib, _lzma, _socket, select, unicodedata`), `base_library.zip`, `libcrypto-3.dll`, `libffi-8.dll`, `VCRUNTIME140*.dll`, `SpoutGL/` package, `spoutgl-0.1.2.dist-info/`, `spoutgl.libs/` (delvewheel-repaired `Spout-88ad0af0….dll` = Spout SDK DLL, `msvcp140-….dll`) |
-| `` (empty file named with newline-ish name) | 0 B | Stray empty file; artifact (**Verified** present, zero bytes) |
+| `spout_sender/_internal/` | 18 MB | PyInstaller payload: `python312.dll`, **9 CPython `.pyd` extension modules** (corrected during reconciliation, audit AUD-L5: 8 stdlib — `_bz2, _ctypes, _decimal, _hashlib, _lzma, _socket, select, unicodedata` — plus `_spoutgl.cp312-win_amd64.pyd`; an earlier note said "10" while listing 8 names), `base_library.zip`, `libcrypto-3.dll`, `libffi-8.dll`, `VCRUNTIME140*.dll`, `SpoutGL/` package, `spoutgl-0.1.2.dist-info/`, `spoutgl.libs/` (delvewheel-repaired `Spout-88ad0af0….dll` = Spout SDK DLL, `msvcp140-….dll`) |
+| `` (0-byte file named with the single byte `0x1B` = ESC) | 0 B | Stray empty file; corrected during reconciliation (audit AUD-L6): the name is the single control character ESC (visible as `^[` under `cat -v`), not a "newline-ish sequence". Origin unknown (doc 13 #3) |
 
 PyInstaller evidence (Verified, static parse of appended CArchive):
 - Magic cookie `MEI\x0c\x0b\x0a\x0b\x0e` at offset 1,712,480; big-endian fields: `pkglen=1342904, toc=1342368, tocLen=448, pyver=312`, pylib `python312.dll`.
-- Embedded PYZ module name table (plain strings at TOC region offset ≈1,708,297) contains: `spout_sender` (entry module), `SpoutGL`, `SpoutGL.enums`, `SpoutGL.helpers`, `pyimod01_archive`…`pyimod04_pywin32`, `pyiboot01_bootstrap`, and ~110 stdlib modules (argparse, ctypes, json, struct-adjacent, zipfile, …). No NumPy/PIL/etc. — the bridge needs only stdlib + SpoutGL (**Verified**).
+- **Corrected during reconciliation (audit AUD-L4, independently re-verified against the audit's structured PYZ TOC, `audit/artifacts/pyz_toc.txt`):** the original string-scan attribution was wrong in two ways. (1) `spout_sender` is **not** in the PYZ — it is a top-level **CArchive entry** (typeFlag `s`, compressed=stored, size 6,179 B), i.e. the entry-point script frozen directly into the archive. (2) The **PYZ** contains 112 modules: `SpoutGL`, `SpoutGL.enums`, `SpoutGL.helpers`, bootloader modules (`pyimod01_archive`…`pyimod04_pywin32`, `pyiboot01_bootstrap`) and ~108 stdlib modules. No NumPy/PIL/etc. — the bridge needs only stdlib + SpoutGL (**Verified**).
 
 ## 3. `app.asar` / `extracted/` contents (79 files)
 
@@ -50,7 +50,7 @@ PyInstaller evidence (Verified, static parse of appended CArchive):
 /dist/assets/branding/  (3 PNG)                          logos/app icon
 /dist/assets/models/registry.json                       model registry (1 built-in model)
 /dist/assets/models/queri_lilibit/manifest.json          built-in avatar manifest
-/dist/assets/models/queri_lilibit/parts/ (40 PNG)        avatar layer textures
+/dist/assets/models/queri_lilibit/parts/ (39 PNG)           avatar layer textures
 /dist/assets/mediapipe/face_landmarker.task              MediaPipe FaceLandmarker bundled model
 /dist/assets/mediapipe/wasm/vision_wasm_internal.js|.wasm MediaPipe WASM runtime
 /dist/assets/scene/bg_01..bg_05 PNG                      5-layer parallax backdrop
@@ -78,7 +78,7 @@ Note: `@mediapipe/tasks-vision` and `three` are **not** present as node_modules 
 
 ## 4. Asset inventory detail
 
-- Avatar parts (40 PNG): wings×2, back_hair, legs×2, arms×2, capelet×2, torso_skirt, neck, potion_pouch, ears×2, face_base, cheek_blush, sclera×2, iris×2, catchlight×2, eyelashes open/closed/happy ×4, eyebrows×2, nose_dot, glasses glint/frame, side_locks×2, front_bangs, hat_beret, arm_left_sword, arm_right_potion.
+- Avatar parts (**39 PNG**, corrected during reconciliation — the tree sketch above originally said 40; actual directory listing): `arm_left`, `arm_left_sword`, `arm_right`, `arm_right_potion`, `back_hair`, `capelet`, `capelet_back`, `catchlight_left/right`, `cheek_blush`, `eye_sclera_left/right`, `eyebrow_left/right`, `eyelashes_closed_left/right`, `eyelashes_happy_left/right`, `eyelashes_open_left/right`, `face_base`, `fairy_wings_left/right`, `front_bangs`, `glasses_frame`, `glasses_lens_glint`, `hat_beret`, `iris_left/right`, `leg_left/right`, `neck`, `nose_dot`, `pointed_ear_left/right`, `potion_pouch`, `side_lock_left/right`, `torso_skirt`. Exactly 1:1 with the 39 manifest layers (set-difference verified, doc 04 §6).
 - Scene layers (5 PNG): sky horizon (opaque), mid buildings, street props, tree canopy, foreground botanicals — matching `scenePlanes` in the manifest.
 - MediaPipe: `face_landmarker.task` (bundle TFLite task file) + WASM loader; loaded lazily only in webcam tracking mode.
 
@@ -90,7 +90,7 @@ Note: `@mediapipe/tasks-vision` and `three` are **not** present as node_modules 
 
 ## 6. Missing / external / dynamically loaded components
 
-- `@mediapipe/tasks-vision` npm package: bundled into lazy chunk; package version string in bundle not conclusively located (see doc 13).
+- `@mediapipe/tasks-vision` npm package: bundled into lazy chunk; **version string `"1.3.0"` located during reconciliation** at `mediapipe.beauty.js:3154` (closes doc 13 #2; consistent with `^1.3.0` declaration).
 - Python 3.10+ with SpoutGL installed system-wide: **optional** external fallback used only if `spout_sender.exe` is missing (`resolveSpoutPython()` scans standard install dirs + PATH, doc 03/09).
 - VTube Studio (desktop), VBridger, iFacialMocap, VTube Studio iOS: external apps that connect **to** this app's listeners; none are bundled.
 - OBS Studio + Spout2 capture: external consumer of the Spout sender; not bundled.

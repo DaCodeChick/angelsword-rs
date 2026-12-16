@@ -1,5 +1,7 @@
 # 10 — Interface & Workflows
 
+> Reconciled against `audit/`: Demo Speech description corrected (AUD-M3 — the button **does** drive animation via the idle-fallback pseudo-viseme cycle), line anchors re-verified where corrected.
+
 Sources: `resources/extracted/dist/index.html` (UI shell) and `work/beautified/index.beauty.js` (all wiring). Line refs are beautified-bundle.
 
 ## 1. Layout
@@ -39,7 +41,7 @@ Single full-window canvas (`f`) with an overlay control drawer (`Me`, collapsibl
 Import ZIP/folder → validated (doc 08 §2) → installed under `userData/models/` → auto-selected → SFX preloaded → active model persisted.
 
 ### 3.3 Demo/manual posing
-Manual-override sliders + viseme buttons for keyposing without a tracker; Demo Speech animates nothing by itself (it sets `manualOverride=false` and label "Demo Speech" — actual speech synthesis is **not present**; the button only re-enables live tracking mouth, 8341–8343; noted in doc 12).
+Manual-override sliders + viseme buttons (toggle semantics: pressing the active vowel again closes it; `Oi` helper 8110–8136) for keyposing without a tracker. **Demo Speech (corrected during reconciliation, audit AUD-M3)**: the `li` button (handler 8193) toggles a speech flag `H`, disables manual override, and relabels itself "Stop Speech"; while active, `H` is passed as `speechActive` to `computeIdleFallback` in the frame loop (8973), which drives a **procedural pseudo-viseme mouth cycle** (1356–1362: 6 steps of 0.52 s cycling A/E/I/O/U/closed with `pow(sin, 0.55)` envelopes plus head bob `sin(t·1.4)·0.14`). So the button animates the mouth without a tracker and without audio — but it is *not* inert, and there is **no speech synthesis or audio playback**. The earlier claim ("animates nothing by itself") was wrong (doc 12 #7).
 
 ## 4. Status/telemetry surface
 

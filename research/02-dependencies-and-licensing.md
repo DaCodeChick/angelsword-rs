@@ -17,8 +17,8 @@
 | Electron | 45.7.0 | launcher exe | App runtime | MIT (`LICENSE.electron.txt`) |
 | Chromium | 156.0.8078.129 | launcher exe | Rendering/IPC | BSD etc. (`LICENSES.chromium.html`, 5.7 MB) |
 | three.js | r172 (`revision: "172"` in vendor chunk; package.json `^0.172.0`) | `three-vendor-Nwh9m0gS.js` | WebGL scene/render | MIT (no license file bundled in asar; upstream three.js is MIT) |
-| ws | declared `^8.18.0`; `node_modules/ws/package.json` present | asar | VBridger WS server | MIT (`node_modules/ws/LICENSE`, 1,183 B) |
-| @mediapipe/tasks-vision | declared `^1.3.0`; actual bundled version **Unresolved** (no version string located in lazy chunk) | `mediapipe-lazy-DZH30SZJ.js` + `assets/mediapipe/` | Offline FaceLandmarker tracking | Apache-2.0 upstream; **no license file bundled** |
+| ws | declared `^8.18.0`; **bundled `node_modules/ws/package.json` version 8.23.1** (reconciled, audit AUD-I1 — earlier note left the bundled version unstated) | asar | VBridger WS server | MIT (`node_modules/ws/LICENSE`, 1,183 B) |
+| @mediapipe/tasks-vision | declared `^1.3.0`; **bundled version string `"1.3.0"` located in the lazy chunk during reconciliation** (`mediapipe.beauty.js:3154`) | `mediapipe-lazy-DZH30SZJ.js` + `assets/mediapipe/` | Offline FaceLandmarker tracking | Apache-2.0 upstream; **no license file bundled** |
 | MediaPipe FaceLandmarker model + WASM | model version not embedded in `.task` metadata inspected | `assets/mediapipe/face_landmarker.task`, `wasm/vision_wasm_internal.*` | Face mesh inference | Google MediaPipe (Apache-2.0 upstream); not bundled |
 | SpoutGL (Python) | 0.1.2 | `spout_sender/_internal/spoutgl-0.1.2.dist-info/METADATA` | Spout2 bindings | BSD-3-Clause (Jason Lai); license file present in dist-info |
 | Spout SDK DLL | undetermined version | `SpoutGL/Spout.dll` (500,736 B), identical sha256 to `spoutgl.libs/Spout-88ad0af0….dll` | Shared texture streaming | Spout2 (license terms not bundled) |
