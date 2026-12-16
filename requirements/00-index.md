@@ -1,9 +1,10 @@
 # Requirements Index — angelsword-rs (AS Adventurer CutieLab re-engineering)
 
-**Phase 2B deliverable: owner-decision consolidation and requirements baseline preparation.**
-All 13 owner decisions are approved and recorded (`16-owner-approval-record.md`); per-requirement
-approval status is in `17-requirement-dispositions.md`. **Baseline freeze is an owner act** —
-see `19-baseline-readiness.md`.
+**Phase 2C deliverable: final clarification closure and baseline freeze candidate.**
+All 13 principal owner decisions and all 4 supplementary clarifications (Q-01..Q-04) are approved
+and recorded (`16-owner-approval-record.md`); per-requirement approval status is in
+`17-requirement-dispositions.md`; the freeze candidate is `20-baseline-freeze-candidate.md`.
+**Baseline freeze is an owner act** — see `19-baseline-readiness.md`.
 
 ## Baseline and provenance
 
@@ -11,7 +12,8 @@ see `19-baseline-readiness.md`.
 |---|---|
 | Repository | `~/Documents/GitHub/angelsword-rs` |
 | Requirements-phase starting revision | `14c3163dad307b18f6c8f620c4b938dbd155dbde` ("Add final acceptance verification"), clean working tree |
-| Phase 2B (this consolidation) starting revision | `8a1b737979f19be35dac33790eb2181020c9df5f` ("Add engineering requirements documents"), clean working tree |
+| Phase 2B (consolidation) starting revision | `8a1b737979f19be35dac33790eb2181020c9df5f` ("Add engineering requirements documents"), clean working tree |
+| Phase 2C (clarification closure) starting revision | `41d7ed6037ab94e4f2d693e836ced4e0f65dbed7` ("Consolidate approved requirements baseline"), clean working tree |
 | Accepted research revision | `c16bea6a7e864b403f968476ec7d1bd842ebcf20` |
 | Acceptance report revision | `14c3163dad307b18f6c8f620c4b938dbd155dbde` |
 | Reference distribution (immutable) | `~/Downloads/AS_Adventurer_CutieLab_v1.0.0_Windows_x64` |
@@ -39,10 +41,11 @@ No file outside `requirements/` was created or modified during either phase. Not
 | 13-traceability-matrix.md | Identifier → evidence → acceptance map | — |
 | 14-owner-decisions.md | Consolidated owner decision register (all DECIDED; outcomes recorded) | DEC-* |
 | 15-requirements-summary.md | Coverage, counts, readiness | — |
-| 16-owner-approval-record.md | **Authoritative record of the 13 approved owner decisions**, incl. stipulations and approval boundaries | DEC-* (authoritative) |
+| 16-owner-approval-record.md | **Authoritative record of the 13 approved owner decisions + 4 supplementary clarifications (Q-01..04)**, incl. stipulations and approval boundaries | DEC-*, Q-* (authoritative) |
 | 17-requirement-dispositions.md | **Requirement-by-requirement reconciliation and approval status** (132 identifiers) | — |
 | 18-future-candidates.md | Deferred functionality (DEC-12) and partially deferred accessibility — non-committal register | FC-* |
-| 19-baseline-readiness.md | Consistency assessment, clarification questions (Q-01..04), deferred verification obligations, freeze readiness | Q-* |
+| 19-baseline-readiness.md | Consistency assessment, clarification closures (Q-01..04), deferred verification obligations, freeze readiness | Q-* |
+| 20-baseline-freeze-candidate.md | **Baseline freeze candidate inventory**: ASRS-REQ-BASELINE-CAND-01, counts, decisions, exclusions, change-control policy | ASRS-REQ-BASELINE-CAND-01 |
 
 ## Methodology
 
@@ -56,8 +59,8 @@ No file outside `requirements/` was created or modified during either phase. Not
    technologies (Electron, three.js, Python helper, minified class names). Where the reference's
    internal mechanism is mentioned, it is labeled as mechanism context, not obligation.
 4. No product decision was made on the owner's behalf in Phase 2A; the owner then decided
-   DEC-01..13 (recorded in `16-owner-approval-record.md`). Residual minor questions (Q-01..04)
-   are recorded in `19-baseline-readiness.md` with provisional defaults.
+   DEC-01..13 (Phase 2B) and the four supplementary clarifications Q-01..04 (Phase 2C) — all
+   recorded in `16-owner-approval-record.md`. No clarification remains open.
 
 ## Classification vocabulary
 
@@ -69,11 +72,11 @@ Every requirement carries one classification:
 | **Owner-decision derived** | Authority is an approved owner decision rather than the reference corpus (the six Phase 2B additions and the amendment clauses within amended requirements). |
 | **Proposed** | Suggested engineering requirement not established by the reference. |
 | **Owner-approved** | Explicitly authorized by the project owner (DEC-01..13, `16-owner-approval-record.md`). |
-| **Decision required** | Cannot be finalized without an owner decision — *no requirement carries this status after Phase 2B*; residual items are the Q-01..04 clarification questions (`19-baseline-readiness.md`). |
+| **Decision required** | Cannot be finalized without an owner decision — *no requirement carries this status; all decision items (DEC-01..13, Q-01..04) are resolved*. |
 | **Evidence limited** | Dependent on unresolved reference behavior (UL-* cross-reference). |
 
 Approval status is tracked **separately** from classification and is authoritative in
-`17-requirement-dispositions.md`: 110 approved — binding; 14 approved — deferred verification;
+`17-requirement-dispositions.md`: 107 approved — binding; 17 approved — deferred verification;
 6 approved — deferred numerical thresholds; 1 superseded; 1 excluded — not required (of 132).
 
 ## Normative language

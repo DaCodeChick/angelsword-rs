@@ -84,7 +84,8 @@ All requirements: **approval status per `17-requirement-dispositions.md`**.
 
 ### REQ-UI-007 — Manual posing workflow
 - **Statement**: The interface MUST support tracker-free posing: 16 manual sliders with auto-enable
-  semantics, viseme buttons with toggle semantics, Demo Speech toggle (REQ-ANIM-012), and Clear
+  semantics, viseme buttons with toggle semantics, Speech Animation Preview toggle
+  (REQ-ANIM-012; label per Q-03), and Clear
   manual (REQ-INPUT-001/002).
 - **Classification**: Reference-derived.
 - **Evidence**: research/10 §2–3.3 (manual drawer 8230–8340).
@@ -154,15 +155,21 @@ All requirements: **approval status per `17-requirement-dispositions.md`**.
 - **Statement**: All user-tunable settings enumerated in REQ-UI-008/009/010 (plus volume/mute,
   breathing, invert flags, active model, tracking mode, device ids, output compat, hotkey
   remappings per REQ-INPUT-007, framing configuration per REQ-RENDER-014) MUST persist across
-  restarts. Server-side settings (tracking ports, output name) are session-scoped in the
-  reference; whether they persist is **Pending owner clarification (Q-04)** — provisional default:
-  reference session-scoped behavior.
-- **Classification**: Reference-derived; session-vs-persistent split pending (Q-04, minor).
+  restarts. **Resolved (Q-04)**: applicable server-side configuration — including tracking ports
+  and output sender names — MUST also persist across restarts, replacing the reference's
+  session-scoped behavior with persistent application configuration (intentional divergence).
+  Persistence MUST NOT silently authorize external connections or weaken the DEC-04 network
+  posture (REQ-TRACK-018); transient connection state, credentials, active broadcasting state,
+  and authorization grants are not required to persist. Persistence mechanism, storage format,
+  and storage location are deferred to architecture design.
+- **Classification**: Reference-derived (renderer-side settings) with approved Q-04 amendment
+  (server-side persistence).
 - **Evidence**: research/03 §4 (localStorage keys; "no settings file for the main process"; tracking/
   spout settings in-memory).
 - **Dependencies**: —
-- **Acceptance**: Restart restores persisted values; server settings behave per the Q-04 outcome
-  (provisional default: session-scoped).
+- **Acceptance**: Restart restores persisted values, including applicable server-side
+  configuration (tracking ports, output sender name); restored configuration does not alter the
+  restricted-by-default network policy or grant connection approvals.
 - **Verification**: WF.
 
 ### REQ-UI-013 — Error handling and user feedback

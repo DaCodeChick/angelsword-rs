@@ -183,12 +183,17 @@ All requirements: **approval status per `17-requirement-dispositions.md`**.
   mode tracks pointer.
 - **Verification**: STATE; WF.
 
-### REQ-ANIM-012 — Demo-speech pseudo-viseme cycle
-- **Statement**: A "Demo Speech" mode MUST drive a procedural mouth cycle without audio: step
-  `floor(t/0.52) % 6` cycling A/E/I/O/U/closed, per-step envelope `pow(sin(π·frac), 0.55)`, plus
-  head bob `sin(t·1.4)·0.14`; activating it disables manual override and relabels the control.
-- **Classification**: Reference-derived.
-- **Evidence**: research/06 §9 (1356–1362); research/10 §3.3 (handler 8193; corrected AUD-M3).
+### REQ-ANIM-012 — Speech Animation Preview pseudo-viseme cycle
+- **Statement**: A **"Speech Animation Preview"** mode MUST drive a procedural mouth cycle
+  without audio: step `floor(t/0.52) % 6` cycling A/E/I/O/U/closed, per-step envelope
+  `pow(sin(π·frac), 0.55)`, plus head bob `sin(t·1.4)·0.14`; activating it disables manual
+  override and relabels the control. The user-facing label replaces the reference label
+  "Demo Speech" — an **approved intentional divergence (Q-03; DEF-07 corrected)**; the underlying
+  simulation behavior is preserved and no synthesized speech or audio is produced. Historical
+  research descriptions retain the original reference terminology.
+- **Classification**: Reference-derived (behavior) with approved DEC/CLAR label amendment.
+- **Evidence**: research/06 §9 (1356–1362); research/10 §3.3 (handler 8193; corrected AUD-M3);
+  `16-owner-approval-record.md` CLAR (Q-03).
 - **Dependencies**: REQ-UI-006.
 - **Acceptance**: Cycle steps and envelopes match; no audio is produced (verified absence,
   research/08 §3).

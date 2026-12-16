@@ -14,7 +14,7 @@ requirement is approved only to the extent the cited owner decision supports.
 | **Approved — binding** | Obligation authorized by an explicit owner decision; verifiable through implementation tests, inspection, or existing mathematical evidence. |
 | **Approved — deferred verification** | Obligation authorized; acceptance depends on controlled reference measurements, external fixtures, or platform interoperability testing that has not been performed. |
 | **Approved — deferred numerical thresholds** | Obligation authorized; enforceable numeric thresholds await DEC-09 benchmarking. No threshold may be invented. |
-| **Pending owner clarification** | A focused question remains open (Q-nn, `19-baseline-readiness.md`); the drafted reference behavior stands as the provisional default. |
+| **Pending owner clarification** | A focused question would remain open; the drafted reference behavior would stand as the provisional default. *(Unused after Phase 2C — Q-01..Q-04 are all closed; retained for vocabulary completeness.)* |
 | **Superseded** | Replaced by an owner decision outcome; identifier preserved, not deleted (see §Superseded and inapplicable). |
 | **Excluded — not required** | Explicitly recorded as carrying no obligation. |
 
@@ -23,7 +23,7 @@ Deferred future functionality (DEC-12) carries **no requirement identifiers**; s
 
 ## Table conventions
 
-- "Decisions" column lists the DEC entries that establish the approval (or the open question).
+- "Decisions" column lists the DEC entries (or supplementary CLAR entries) that establish the approval.
 - Notes record only what changed in this consolidation or what boundary applies; unmarked
   rows are approved as drafted under the umbrella decisions DEC-01/DEC-02 (and DEC-11 for
   first-release inclusion).
@@ -83,7 +83,7 @@ Deferred future functionality (DEC-12) carries **no requirement identifiers**; s
 | ANIM-009 | DEC-07/11 | Expression/toggle set in first-release scope. | Approved — binding |
 | ANIM-010 | DEC-06/11 | **Resolved**: FX overlay set in first-release scope (DEC-11 item 6); VIS deferred. | Approved — deferred verification |
 | ANIM-011 | DEC-07 | — | Approved — binding |
-| ANIM-012 | DEC-07 | Label treatment pending Q-03 (DEF-07); formulas binding regardless. | Approved — binding |
+| ANIM-012 | DEC-07 + CLAR (Q-03) | **Resolved (Q-03)**: user-facing label "Speech Animation Preview" (approved divergence, DEF-07 corrected); formulas and cycle behavior binding as drafted. | Approved — binding |
 | ANIM-013 | DEC-07 | — | Approved — binding |
 | ANIM-014 | DEC-02 | — | Approved — binding |
 | ANIM-015 | DEC-03 | **Resolved**: data-derived values are the SHOULD-level default (imported user packages per DEC-03); retaining hardcoded bundled-model parity requires an explicit documented decision, not silence. | Approved — binding (SHOULD level) |
@@ -98,13 +98,13 @@ Deferred future functionality (DEC-12) carries **no requirement identifiers**; s
 | TRACK-004 | DEC-04 | Required; private-LAN/allowlist restriction aligns with DEC-04 restricted-by-default; enforcement detail in architecture (DEF-13 posture retained). | Approved — binding |
 | TRACK-005 | DEC-04 | Required; landmarker provenance/model choice deferred to technology evaluation (UL-04); behavior contract binding. | Approved — binding |
 | TRACK-006 | DEC-07 | Arithmetic binding. **UL-05 still blocks** physical axis semantics — must not be fabricated; resolve via upstream documentation or authorized controlled measurement. | Approved — deferred verification (axis semantics only) |
-| TRACK-007 | DEC-07 | Binding (1.18 webcam cap stands; symmetry question is DEF-12/Q-02 and does not alter the stated requirement). | Approved — binding |
+| TRACK-007 | DEC-07 + CLAR (Q-02) | **Resolved (Q-02)**: 1.18 webcam cap intentionally retained in its verified context (DEF-12 retained; not harmonized); regression vectors encode the reference value. | Approved — binding |
 | TRACK-008 | DEC-07 | Binding. | Approved — binding |
 | TRACK-009 | DEC-07 | Binding. | Approved — binding |
 | TRACK-010 | DEC-07 | Binding. | Approved — binding |
 | TRACK-011 | DEC-04/07 | Binding. | Approved — binding |
 | TRACK-012 | DEC-07 | Binding. | Approved — binding |
-| TRACK-013 | DEC-07 | Binding; DEF-12 disposition pending (Q-02) — requirement states mapper behavior as drafted. | Approved — binding |
+| TRACK-013 | DEC-07 + CLAR (Q-02) | **Resolved (Q-02)**: 1.14 mapper cap intentionally retained (DEF-12 retained); requirement binds as drafted. | Approved — binding |
 | TRACK-014 | DEC-07 | Binding. | Approved — binding |
 | TRACK-015 | DEC-07 | Binding. | Approved — binding |
 | TRACK-016 | DEC-02 | Binding. | Approved — binding |
@@ -118,7 +118,7 @@ Deferred future functionality (DEC-12) carries **no requirement identifiers**; s
 | INPUT-001 | DEC-02 | — | Approved — binding |
 | INPUT-002 | DEC-02 | — | Approved — binding |
 | INPUT-003 | DEC-02 | — | Approved — binding |
-| INPUT-004 | DEC-02/11 | **Amended**: dispatch order and maps are the approved default binding set (reference order retained per DEC-02 pending Q-01); maps become user-remappable via REQ-INPUT-007. | Approved — binding (default-order question Q-01 noted) |
+| INPUT-004 | DEC-02/11 + CLAR (Q-01) | **Resolved (Q-01)**: reference dispatch precedence (custom-toggle shadowing of built-ins) retained as the approved default (DEF-11 retained); maps user-remappable via REQ-INPUT-007; no built-in precedence or mandatory conflict resolution required. | Approved — binding |
 | INPUT-005 | DEC-04 | — | Approved — binding |
 | INPUT-006 | DEC-04 | Full-release guarantee binding; keep-alive optimization permitted, not required (DEF-19). | Approved — binding |
 | INPUT-007 | DEC-11 | **NEW**. User-remappable hotkeys: all hotkey bindings (built-in digit map, R, walk/rotate, manifest custom toggles) MUST be user-remappable and the mapping persisted. Provenance: DEC-11 item 7. | Approved — binding |
@@ -169,7 +169,7 @@ Deferred future functionality (DEC-12) carries **no requirement identifiers**; s
 | UI-009 | DEC-07 | — | Approved — binding |
 | UI-010 | DEC-05 | Controls platform-appropriate; CPU-share/compat toggle exists only if the chosen Windows mechanism has an analog. | Approved — binding |
 | UI-011 | DEC-13 | **Amended**: status surface is a production diagnostics obligation (REQ-NFR-015); state export split per DEC-13 (production diagnostics vs dev/test inspection). | Approved — binding |
-| UI-012 | DEC-02 | Renderer-side persistence binding; server-side settings persistence open (Q-04) — provisional default: reference session-scoped behavior. | Approved — binding (open minor sub-question Q-04) |
+| UI-012 | DEC-02 + CLAR (Q-04) | **Resolved (Q-04)**: applicable server-side configuration (tracking ports, output sender name) persists across restarts — intentional divergence from the reference's session scope; DEC-04 network posture unaffected; persistence mechanism deferred to architecture. | Approved — binding |
 | UI-013 | DEC-13 | **Resolved**: startup-failure visibility approved as part of production troubleshooting obligations (DEF-17 corrected). | Approved — binding |
 | UI-014 | DEC-02 | — | Approved — binding |
 
@@ -215,7 +215,7 @@ Deferred future functionality (DEC-12) carries **no requirement identifiers**; s
 | COMPAT-005 | DEC-06 | Faithful reproduction; pixel-identity not mandatory; thresholds pending controlled baseline measurements. | Approved — deferred verification |
 | COMPAT-006 | DEC-05 | Platform-appropriate interop; Windows Spout2 retained; orientation self-consistent; byte-level protocol identity not required. | Approved — deferred verification (platform interop tests) |
 | COMPAT-007 | DEC-11/08 | Goal-level workflow compatibility with approved improvements (framing default, remappable hotkeys, pause control). | Approved — binding |
-| COMPAT-008 | DEC-02 | **Excluded — not required**: no settings-migration obligation; no UI visual reproduction obligation. Recorded for completeness; session-vs-persistent split question Q-04 tracked separately. | Excluded — not required |
+| COMPAT-008 | DEC-02 | **Excluded — not required**: no settings-migration obligation; no UI visual reproduction obligation. Q-04 (settings persistence, doc 16) does not alter this: persistence concerns angelsword-rs's own configuration only. | Excluded — not required |
 
 ## Superseded and inapplicable identifiers
 
@@ -225,7 +225,8 @@ Deferred future functionality (DEC-12) carries **no requirement identifiers**; s
 
 No other identifier was deleted, renumbered, or silently dropped. Original count 126; after
 consolidation: 126 preserved + 6 new = **132** identifiers (1 approved-as-superseded and
-1 excluded are counted within the 132).
+1 excluded are counted within the 132). Phase 2C introduced no new identifiers; it closed the
+four supplementary clarifications (Q-01..Q-04, doc 16) by amending the notes above.
 
 ## New-requirement provenance summary
 

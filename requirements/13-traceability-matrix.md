@@ -13,6 +13,11 @@ RENDER-014, TRACK-018, OUTPUT-011, INPUT-007, NFR-015) are owner-decision derive
 `16-owner-approval-record.md`), not reference-derived; their rows cite the decision instead of a
 research anchor.
 
+**Phase 2C note**: no identifiers, evidence rows, or anchors changed. The four supplementary
+clarifications (Q-01..Q-04, doc 16) were closed with no matrix impact — the amended requirements
+(REQ-INPUT-004, REQ-TRACK-007/013, REQ-ANIM-012, REQ-UI-012) keep their existing rows, anchors,
+and citations.
+
 Anchor convention: renderer line numbers refer to the beautified reference bundle as cited by the
 corpus (`work/beautified/index.beauty.js`); `main.cjs`/`vbridgerServer.cjs`/`spout_sender.py` lines
 as cited by the corpus. Anchors are traceability aids; the research corpus remains authoritative.

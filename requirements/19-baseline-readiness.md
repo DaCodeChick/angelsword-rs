@@ -1,13 +1,17 @@
 # 19 — Baseline Readiness Assessment
 
-Final consistency assessment of the consolidated requirements set (Phase 2B), remaining
-approval gaps, deferred verification obligations, and readiness for owner baseline freeze.
-**This document does not freeze the baseline; freezing is an owner act.**
+Final consistency assessment of the requirements set (consolidated in Phase 2B; clarification
+closure in Phase 2C), remaining approval gaps, deferred verification obligations, and readiness
+for owner baseline freeze. **This document does not freeze the baseline; freezing is an owner
+act.** The baseline candidate inventory is `20-baseline-freeze-candidate.md`.
 
 ## Consolidation summary
 
 - All 13 owner decisions recorded authoritatively in `16-owner-approval-record.md`, including
   stipulations and approval boundaries.
+- All four supplementary clarifications (Q-01..Q-04) approved and recorded in the doc 16
+  supplementary section (Phase 2C); applied to REQ-INPUT-004, REQ-TRACK-007/013, REQ-ANIM-012,
+  REQ-UI-012 and defect dispositions DEF-07/11/12. No provisional default remains active.
 - All 126 original requirement identifiers preserved; 6 new identifiers added (REQ-AVATAR-014,
   REQ-RENDER-014, REQ-TRACK-018, REQ-OUTPUT-011, REQ-INPUT-007, REQ-NFR-015); 1 superseded
   (REQ-MODEL-008, preserved); 1 excluded-as-not-required (REQ-COMPAT-008). Total: 132.
@@ -25,7 +29,7 @@ approval gaps, deferred verification obligations, and readiness for owner baseli
 | All original identifiers accounted for | Pass — 126/126 present; only REQ-MODEL-008 marked superseded (preserved with rationale, not deleted). |
 | New identifiers unique | Pass — 6 new IDs checked against the full 126-ID set; no collisions. |
 | Approval statuses supported by explicit owner direction | Pass — every approved row in doc 17 cites the DEC(s) that authorize it; umbrella approvals cite DEC-01/02 (and DEC-11 for first-release inclusion) per the owner's stated decision structure. No requirement approved beyond decision extent. |
-| No decision silently weakened/expanded | Pass — notable boundary retentions: DEC-06 measurement authorization is controlled-conditions-only and no measurement was performed; DEC-07 does not blanket-approve individual defect corrections (DEF-12 remains open); DEC-09 60 FPS recorded as provisional; DEC-11 enhanced accessibility not made mandatory. |
+| No decision silently weakened/expanded | Pass — notable boundary retentions: DEC-06 measurement authorization is controlled-conditions-only and no measurement was performed; DEC-07 did not blanket-approve individual defect corrections (DEF-12 was resolved by explicit CLAR Q-02, not by the blanket permission); DEC-09 60 FPS recorded as provisional; DEC-11 enhanced accessibility not made mandatory. Phase 2C clarifications refine only their noted points. |
 | All 19 defect dispositions reviewed | Pass — see doc 11 summary counts. |
 | All 9 evidence limitations reassessed | Pass — see doc 12. |
 | Compatibility dimensions consistent with decisions | Pass — doc 10 standards match DEC-03..08; no exact-compatibility claim made where a different standard was approved (C6 orientation, C3 approval defaults, C5 pixel-identity, C8 migration). |
@@ -36,18 +40,19 @@ approval gaps, deferred verification obligations, and readiness for owner baseli
 | Privacy | Pass — privacy scan over created/modified artifacts found no personal identifiers or absolute personal paths (path conventions per AGENTS.md). |
 | Repository/reference integrity | Pass — only `requirements/` modified; `research/`, `audit/`, `reconciliation/`, `closure-audit/`, `final-corrections/`, reference distribution, and licensing files untouched; no reference binary executed; nothing committed. |
 
-## Remaining owner clarification questions (focused; non-blocking)
+## Supplementary clarification questions — CLOSED (Phase 2C)
 
-Each question records its provisional default (the requirement stands as drafted, i.e. the
-reference-compatible behavior) so the baseline can be frozen with these open if the owner
-prefers. Answering any question amends only the noted requirement(s).
+The four questions below were open during Phase 2B with recorded provisional defaults. All four
+were resolved by explicit owner decision in Phase 2C and are recorded authoritatively in
+`16-owner-approval-record.md` (supplementary section). No provisional default remains active;
+this section is retained as a historical record of the questions and their closure.
 
-| ID | Question | Affects | Provisional default |
+| ID | Question (Phase 2B) | Affects | Approved outcome (Phase 2C) |
 |---|---|---|---|
-| Q-01 | DEF-11: as default bindings, should the reference hotkey dispatch order (manifest custom toggles may shadow built-in digit maps) be retained, or should built-ins take precedence? (Remappability via REQ-INPUT-007 is approved either way.) | REQ-INPUT-004 | Retain reference order as default (DEC-02 faithful-re-engineering default). |
-| Q-02 | DEF-12: preserve the eye-open cap asymmetry (mapper 1.14 vs webcam mapping 1.18) or harmonize as a documented correction? DEC-07 approves numerical fidelity but expressly leaves individual dispositions to review. | REQ-TRACK-007, REQ-TRACK-013 | Preserve both reference values (numerical-fidelity default). |
-| Q-03 | DEF-07: retain the reference "Demo Speech" label or rename for honesty (no audio exists)? | REQ-ANIM-012 (label only) | Rename recommended; label text is not a compatibility surface, so either answer is compatible. |
-| Q-04 | REQ-UI-012: should server-side settings (tracking ports, output/sender name) persist across restarts, or remain session-scoped as in the reference? | REQ-UI-012 | Session-scoped (reference behavior). |
+| Q-01 | DEF-11: retain the reference hotkey dispatch order (manifest custom toggles may shadow built-in digit maps) as default, or give built-ins precedence? | REQ-INPUT-004 | **Retain reference precedence** (DEF-11 retained; remappability per REQ-INPUT-007 unchanged; no built-in precedence or mandatory conflict resolution). |
+| Q-02 | DEF-12: preserve the eye-open cap asymmetry (mapper 1.14 vs webcam mapping 1.18) or harmonize? | REQ-TRACK-007, REQ-TRACK-013 | **Preserve reference values** in their verified contexts (DEF-12 retained; not harmonized; not an error; UL-05 unaffected). |
+| Q-03 | DEF-07: retain the reference "Demo Speech" label or rename? | REQ-ANIM-012 (label only) | **"Speech Animation Preview"** (DEF-07 corrected — approved intentional divergence; behavior preserved; no speech synthesis/TTS; historical terminology retained). |
+| Q-04 | REQ-UI-012: should server-side settings persist across restarts, or remain session-scoped? | REQ-UI-012 | **Persist** applicable server-side configuration across restarts (intentional divergence; DEC-04 network posture preserved; no migration obligation; REQ-COMPAT-008 remains excluded; mechanism deferred to architecture). |
 
 Recorded open sub-item (owner-acknowledged as unspecified, not a question): minimum OS versions
 and additional CPU architectures (DEC-01) — must be pinned before platform implementation work.
@@ -76,18 +81,21 @@ criteria and are obligations of later phases:
 
 ## Approval gaps
 
-- No requirement remains unapproved except the four scoped sub-items behind Q-01..Q-04 (each
-  with a recorded provisional default) — no requirement is blocked pending a decision in the
-  sense of having no status.
-- No owner clarification is *materially* blocking: none changes any requirement's existence,
-  scope, or compatibility standard; each adjusts a value or label within an approved
-  requirement.
+- **None.** All 132 requirements carry an approved status (107 binding; 17 deferred
+  verification; 6 deferred numerical thresholds; 1 superseded; 1 excluded — doc 17). Q-01..Q-04
+  are closed; no provisional default remains active; no requirement is blocked pending a
+decision.
+- Requirements approval is distinct from implementation acceptance: none of the deferred
+  verification obligations below is a requirement-approval gap, and none may be read as
+  acceptance of any criterion.
 
 ## Readiness conclusion
 
-**Ready for baseline freeze with explicitly documented deferred verification** — subject to
-owner confirmation. The set is internally consistent, fully traceable, and every approval
-status is decision-supported. The four non-blocking clarification questions (Q-01..Q-04) carry
-recorded provisional defaults; the owner may freeze the baseline with them open or answer them
-first. Baseline freeze itself is an owner action and has not been performed. The next
-authorized phase after freeze is technology evaluation — not started by this assignment.
+**Ready for owner baseline freeze with explicitly documented deferred verification.** The set is
+internally consistent, fully traceable, decision-complete (13 principal decisions + 4
+supplementary clarifications, all recorded in doc 16), and every approval status is
+owner-supported. Deferred verification obligations (above) are documented in
+`20-baseline-freeze-candidate.md` and do not block the freeze. Baseline freeze itself is an
+owner action and has not been performed; the owner will explicitly authorize the freeze after
+reviewing the committed closure results. The next authorized phase after freeze is technology
+evaluation — not started by this assignment.

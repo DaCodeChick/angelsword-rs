@@ -10,8 +10,9 @@ interoperability outcomes, not mechanism choice.
 `16-owner-approval-record.md`; per-requirement approval consequences are in
 `17-requirement-dispositions.md`. The question/options/consequences text below is preserved as
 the historical decision context; each entry carries its approved **Outcome**. Four small
-residual clarification questions (Q-01..Q-04) remain open and are recorded in
-`19-baseline-readiness.md`; they do not reopen any DEC entry.
+residual clarification questions (Q-01..Q-04) were subsequently resolved by explicit owner
+decision in Phase 2C and are recorded in the `16-owner-approval-record.md` supplementary
+section; none reopens a DEC entry.
 
 ---
 
@@ -223,7 +224,8 @@ residual clarification questions (Q-01..Q-04) remain open and are recorded in
   broadcast output, decorative effects and expressions, user-remappable hotkeys (new
   REQ-INPUT-007), user-facing pause control (REQ-RUNTIME-001), standard desktop accessibility
   (REQ-NFR-012). Enhanced accessibility partially deferred (FC-07). Internal milestones may
-  deliver subsets. DEF-11 default-order treatment remains a minor open question (Q-01).
+  deliver subsets. DEF-11 default-order treatment was resolved by CLAR (Q-01): reference
+  precedence retained as the approved default.
 
 ## DEC-12 — Future functionality beyond the reference
 

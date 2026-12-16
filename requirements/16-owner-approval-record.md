@@ -2,7 +2,9 @@
 
 Authoritative record of the project owner's decisions on the Phase 2 requirements draft.
 All thirteen decisions (DEC-01..DEC-13, register: `14-owner-decisions.md`) were explicitly
-approved by the project owner during requirements review (Phase 2B). This document is the
+approved by the project owner during requirements review (Phase 2B), and the four supplementary
+clarifications (Q-01..Q-04) were approved during Phase 2C — see the supplementary section below.
+This document is the
 authoritative statement of each decision, its stipulations, and its approval boundaries.
 Where this record and any earlier draft wording conflict, this record governs.
 
@@ -216,6 +218,90 @@ REQ-MODEL-009). Advanced QA manipulation interfaces must not be exposed in produ
 **Stipulations and boundaries**:
 - Diagnostic output must comply with project privacy requirements (AGENTS.md; REQ-NFR-009).
 - This intentionally corrects the reference application's ungated production QA exposure.
+
+---
+
+# Supplementary Owner Clarifications (Phase 2C) — APPROVED
+
+Four focused clarification questions (Q-01..Q-04), recorded as open during Phase 2B in
+`19-baseline-readiness.md`, were resolved by explicit owner decision in Phase 2C. They are
+**supplementary** to DEC-01..13: they refine those decisions at the points noted and neither
+weaken nor expand any principal decision. The original question identifiers Q-01..Q-04 are
+preserved.
+
+## CLAR (Q-01) — Hotkey dispatch precedence — APPROVED
+
+- **Original question**: Q-01 (DEF-11 — default hotkey dispatch order).
+- **Approved decision**: **Retain reference precedence.** The reference hotkey dispatch order is
+  the default behavior, including the ability of custom manifest hotkeys to shadow built-in digit
+  bindings. User-remappable hotkeys remain mandatory (REQ-INPUT-007, DEC-11).
+- **Affected requirements**: REQ-INPUT-004 (default dispatch precedence confirmed as drafted);
+  REQ-INPUT-007 (remappability unchanged); REQ-UI-006 (labels reflect remapped bindings).
+- **Affected defect disposition**: DEF-11 — **Retain (approved)**: intentionally retained
+  reference behavior; not a correction.
+- **Approval boundaries**: Do not introduce built-in precedence or mandatory conflict-resolution
+  behavior as an unapproved product requirement.
+- **Compatibility implications**: Input-behavior compatibility with the reference is preserved at
+  the default binding set; remappability is an approved workflow improvement layered on top.
+
+## CLAR (Q-02) — Eye-open cap asymmetry — APPROVED
+
+- **Original question**: Q-02 (DEF-12 — mapper cap 1.14 vs webcam-mapping cap 1.18).
+- **Approved decision**: **Preserve reference values.** The mapper cap 1.14 and webcam mapping cap
+  1.18 are preserved in their respective verified contexts. The values are **not** harmonized and
+  the asymmetry is **not** reinterpreted as an implementation error requiring correction.
+- **Affected requirements**: REQ-TRACK-007 (webcam mapping, 1.18) and REQ-TRACK-013 (mapper
+  curve, 1.14) — both binding as drafted; deterministic regression vectors must encode both
+  values in their respective contexts.
+- **Affected defect disposition**: DEF-12 — **Retain (approved)**: intentionally retained
+  numerical behavior; original mathematical evidence and provenance preserved.
+- **Approval boundaries**: Does not resolve unrelated evidence limitations concerning physical
+  head-pose axis semantics (UL-05 remains open for that purpose).
+- **Compatibility implications**: Numerical fidelity (DEC-07) is strengthened: both verified
+  constants are part of the frozen behavioral contract.
+
+## CLAR (Q-03) — Speech animation feature label — APPROVED
+
+- **Original question**: Q-03 (DEF-07 — "Demo Speech" label).
+- **Approved decision**: The user-facing label is **"Speech Animation Preview"**, replacing the
+  reference label "Demo Speech". The underlying speech animation simulation behavior is
+  preserved; the feature produces no synthesized speech or audio.
+- **Affected requirements**: REQ-ANIM-012 (label amended; formulas and cycle behavior unchanged);
+  REQ-UI-007 (control label).
+- **Affected defect disposition**: DEF-07 — **Correct — approved**: approved intentional
+  divergence (label correction).
+- **Approval boundaries**: Do not introduce speech synthesis, TTS integration, or new animation
+  behavior (TTS remains deferred candidate FC-03). Historical research descriptions retain the
+  original reference terminology.
+- **Compatibility implications**: None — label text is not a compatibility surface (as recorded
+  in Phase 2B); behavioral compatibility of the viseme cycle is unaffected.
+
+## CLAR (Q-04) — Settings persistence — APPROVED
+
+- **Original question**: Q-04 (REQ-UI-012 — server-side settings persistence).
+- **Approved decision**: **Persist settings across application restarts.** Applicable server-side
+  configuration — including tracking ports and output sender names — persists across restarts,
+  replacing the reference's session-scoped behavior with persistent application configuration.
+- **Affected requirements**: REQ-UI-012 (amended: all enumerated settings, including applicable
+  server-side configuration, persist across restarts).
+- **Affected defect dispositions**: none directly (the reference session-scoped behavior is a
+  deliberate divergence, not a recorded defect).
+- **Approval boundaries**: DEC-04 restrictive network defaults and explicit connection approval
+  requirements are preserved — settings persistence must not silently authorize external
+  connections or weaken network security. Transient connection state, credentials, active
+  broadcasting state, and authorization grants are **not** inferred to persist. No settings
+  migration from the original application is a requirement; REQ-COMPAT-008 remains excluded
+  unless separately authorized. Persistence mechanism, storage format, storage location, and
+  implementation details are deferred to architecture design.
+- **Compatibility implications**: Intentional divergence from the reference's session-scoped
+  server settings (improvement); no compatibility claim is affected. Settings migration remains
+  excluded (REQ-COMPAT-008).
+
+### Clarification record-keeping
+
+These four clarifications form part of the owner approval record; amendment follows the same
+rules as the record-keeping rules below. No Phase 2B provisional default remains active for any
+of Q-01..Q-04.
 
 ---
 

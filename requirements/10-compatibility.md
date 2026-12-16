@@ -70,8 +70,11 @@ compatibility is claimed where the owner approved a different standard.
   behavioral contract, verified by deterministic mathematical regression (impl-test vectors;
   35-spring constant table transcription is future work). Documented defect corrections and
   explicitly approved improvements are permitted; approximation for convenience is not.
-- **Boundaries**: Numerical tolerances are not yet fixed (subject to review); individual
-  unresolved dispositions (DEF-12 eye-cap asymmetry) remain pending (Q-02). "Felt behavior"
+- **Boundaries**: Numerical tolerances are not yet fixed (subject to review). The formerly open
+  individual disposition DEF-12 (eye-cap asymmetry) is **resolved (Q-02)**: both verified
+  reference values (1.14 mapper, 1.18 webcam mapping) are intentionally retained in their
+  respective contexts — part of the frozen behavioral contract, not candidates for harmonization.
+  "Felt behavior"
   was never observed in the reference (UL-07), so numerical equivalence delivers unverified
   *perceived* fidelity — a known, accepted boundary of this standard.
 
@@ -102,9 +105,11 @@ compatibility is claimed where the owner approved a different standard.
 - **Approved standard**: Goal-level (DEC-11/DEC-02): a returning user can accomplish the same
   goals — broadcast, import, manual posing, expression/toggle control, tracking configuration —
   on the first stable release (Apple Silicon macOS). Control placement and visual design may
-  differ. Three **approved intentional improvements** shape workflows away from the reference
-  default: output-matching preview framing (DEC-08), user-remappable hotkeys (DEC-11), and a
-  user-facing pause control (DEC-11). No requirement demands pixel-level UI reproduction; exact
+  differ. The **approved intentional improvements/divergences** shaping workflows away from the
+  reference default: output-matching preview framing (DEC-08), user-remappable hotkeys (DEC-11),
+  a user-facing pause control (DEC-11), the "Speech Animation Preview" label (Q-03), and
+  persistent server-side settings (Q-04). Retained reference behaviors include the default hotkey
+  dispatch precedence (Q-01). No requirement demands pixel-level UI reproduction; exact
   UI visual reproduction is **not** an authorized requirement (DEC-02 boundary).
 - **Verification**: WF per REQ-UI items (implementation phase).
 
@@ -113,8 +118,10 @@ compatibility is claimed where the owner approved a different standard.
   migration obligation and the corpus establishes no importable settings format — the reference's
   localStorage keys are an internal storage detail). Settings are re-enterable through the UI.
   Reading a reference installation's browser storage is not required and not proposed.
-- Related open sub-question (does not create an obligation): whether angelsword-rs server-side
-  settings persist across restarts — Q-04, REQ-UI-012.
+- Related settled item (Q-04, doc 16): angelsword-rs persists its **own** applicable server-side
+  configuration across restarts (REQ-UI-012) — an intentional divergence from the reference's
+  session-scoped behavior; it creates no migration obligation and does not alter this
+dimension's exclusion.
 
 ## Cross-dimension note
 

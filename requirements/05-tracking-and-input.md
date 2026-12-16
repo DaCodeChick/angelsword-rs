@@ -101,12 +101,14 @@ All requirements: **approval status per `17-requirement-dispositions.md`**.
 
 ### REQ-TRACK-007 — Blendshape → virtual-parameter mapping (verified formulas)
 - **Statement**: Blendshape-to-parameter mapping MUST reproduce the verified transforms, including:
-  `EyeOpenLeft = clamp(1 − 1.18·eyeBlinkLeft + 0.22·eyeWideLeft, 0, 1.18)`;
+  `EyeOpenLeft = clamp(1 − 1.18·eyeBlinkLeft + 0.22·eyeWideLeft, 0, 1.18)`; **the 1.18 cap is an
+  intentionally retained reference value in its verified context (Q-02; DEF-12 retained — not
+  harmonized with the mapper cap)**;
   `JawOpen = min(jawOpen·1.15, H·1.15)` with dead-zoned rescaled jaw `H` (`G ≤ .045 → 0`, else
   `(G−.045)/.955`); `MouthForm = clamp(smile·1.15 − frown·1.05, −1, 1)` with frown deadzone .012
   and ×2.4 boost; synthesized brow channels from innerUp/outerUp/down + noseSneer terms; gaze
   `(eyeLookOut − eyeLookIn)·1.35` with per-eye sign flip.
-- **Classification**: Reference-derived.
+- **Classification**: Reference-derived; 1.18 cap retained per Q-02.
 - **Evidence**: research/07 §4 (6991–7060, "Verified exact formulas").
 - **Dependencies**: REQ-TRACK-005.
 - **Acceptance**: Deterministic blendshape vectors produce identical parameter vectors.
@@ -174,10 +176,11 @@ All requirements: **approval status per `17-requirement-dispositions.md`**.
 
 ### REQ-TRACK-013 — Eye-open response curve
 - **Statement**: Eye-open parameter shaping MUST follow: `x ≤ .14 → 0`; `.14 < x ≤ .64 →
-  smoothstep((x−.14)/.5)`; `x > .64 → clamp(1 + (x−.64)·0.34, 1, 1.14)` (over-open capped 1.14 —
-  note the reference's asymmetric caps vs the webcam mapping's 1.18, defect record 12 #12,
-  DEF-12).
-- **Classification**: Reference-derived.
+  smoothstep((x−.14)/.5)`; `x > .64 → clamp(1 + (x−.64)·0.34, 1, 1.14)` — the over-open cap
+  1.14 is an **intentionally retained reference value** (Q-02; the asymmetry vs the webcam
+  mapping's 1.18 — defect record 12 #12, DEF-12 retained — is deliberate numerical behavior,
+  not an error to correct).
+- **Classification**: Reference-derived; 1.14 cap retained per Q-02.
 - **Evidence**: research/07 §6 (5975–5982); research/12 #12.
 - **Dependencies**: REQ-TRACK-011.
 - **Acceptance**: Curve breakpoints and cap reproducible via test vectors.
@@ -286,9 +289,10 @@ All requirements: **approval status per `17-requirement-dispositions.md`**.
   8:dizzy, 9:glasses, 0:magicAura, -:despair}`. All key handlers are ignored while focus is in
   text-input controls.
 - **Classification**: Reference-derived (order and maps Verified; the custom-map-before-built-in
-  shadowing consequence — defect 12 #11, DEF-11 — remains a pending clarification question Q-01;
-  the reference order stands as the provisional default binding set). **Amended (DEC-11)**: all
-  maps become user-remappable per REQ-INPUT-007.
+  shadowing consequence — defect 12 #11, DEF-11 — is **resolved (Q-01)**: reference precedence is
+  retained as the approved default, including manifest shadowing of built-in digit bindings.
+  **Amended (DEC-11)**: all maps become user-remappable per REQ-INPUT-007. No built-in
+  precedence or mandatory conflict-resolution behavior is a requirement.
 - **Evidence**: research/07 §7 (8596–8623, 8583–8592; corrected AUD-L7/L10).
 - **Dependencies**: REQ-AVATAR-009, REQ-ANIM-005.
 - **Acceptance**: Dispatch-order test with conflicting bindings; input-focus suppression test.
@@ -324,5 +328,6 @@ All requirements: **approval status per `17-requirement-dispositions.md`**.
 - **Evidence**: `16-owner-approval-record.md` DEC-11.
 - **Dependencies**: REQ-INPUT-004, REQ-AVATAR-009, REQ-UI-012.
 - **Acceptance**: Rebinding a built-in and a custom-toggle key takes effect live, survives
-  restart, and dispatch follows the documented order (REQ-INPUT-004 / Q-01 outcome).
+  restart, and dispatch follows the documented default order (REQ-INPUT-004; reference
+  precedence retained per Q-01).
 - **Verification**: STATE; WF.

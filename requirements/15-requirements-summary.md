@@ -1,4 +1,4 @@
-# 15 — Requirements Summary and Readiness (Phase 2B)
+# 15 — Requirements Summary and Readiness (Phase 2C)
 
 ## Coverage against the accepted research corpus
 
@@ -22,45 +22,46 @@ Phase 2A and kept separate from approval.
 | REQ-TRACK | 18 | 16 | 2 | — | — | — |
 | REQ-INPUT | 7 | 7 | — | — | — | — |
 | REQ-MODEL | 10 | 9 | — | — | 1 | — |
-| REQ-OUTPUT | 11 | 10 | — | 1 | — | — |
+| REQ-OUTPUT | 11 | 9 | 1 | 1 | — | — |
 | REQ-UI | 14 | 14 | — | — | — | — |
 | REQ-RUNTIME | 6 | 6 | — | — | — | — |
 | REQ-NFR | 15 | 11 | — | 4 | — | — |
-| REQ-COMPAT | 8 | 6 | 1 | — | — | 1 |
-| **Total** | **132** | **110** | **14** | **6** | **1** | **1** |
+| REQ-COMPAT | 8 | 4 | 3 | — | — | 1 |
+| **Total** | **132** | **107** | **17** | **6** | **1** | **1** |
 
 - **Deferred verification** = acceptance depends on controlled reference measurements, external
   protocol fixtures, or platform interoperability testing not yet performed (docs 12, 19).
 - **Deferred numerical thresholds** = DEC-09 benchmarking pending; no threshold invented.
 - **Superseded**: REQ-MODEL-008 (DEC-01 desktop scope; preserved, not deleted).
 - **Excluded**: REQ-COMPAT-008 (settings compatibility not required; recorded).
-- One approved requirement (REQ-UI-012) carries an open minor sub-question (Q-04).
+- One approved requirement note resolved in Phase 2C: REQ-UI-012 server-side persistence (Q-04).
 - New identifiers: REQ-AVATAR-014, REQ-RENDER-014, REQ-TRACK-018, REQ-OUTPUT-011,
   REQ-INPUT-007, REQ-NFR-015 (provenance table in doc 17).
 
 Non-requirement registers: 19 defect dispositions (all reviewed, doc 11), 9 evidence
 limitations (all reassessed, doc 12), 13 owner decisions (all approved, docs 14/16),
-7 future candidates (FC-01..07, doc 18), 4 clarification questions (Q-01..04, doc 19).
+7 future candidates (FC-01..07, doc 18), 4 supplementary clarifications (Q-01..04 — all closed,
+doc 16 supplementary section).
 
 ## Approval status
 
-- **130 of 132 requirements carry an approved status** (110 binding; 14 with deferred
+- **130 of 132 requirements carry an approved status** (107 binding; 17 with deferred
   verification; 6 with deferred numerical thresholds). Approval extends only as far as the cited
   owner decision supports; no reference-derived requirement was blanket-approved.
-- Five defect corrections are approved on specific decision bases (DEF-03/DEC-10, DEF-06/DEC-08,
-  DEF-10/DEC-13, DEF-14/DEC-04, DEF-17/DEC-13); the general DEC-02 permission was **not**
-  treated as blanket approval — three individual dispositions remain open questions (Q-01..03).
-- No requirement is blocked pending a decision: the four open questions (Q-01..Q-04) adjust
-  values/labels within approved requirements and carry recorded provisional defaults
-  (`19-baseline-readiness.md`).
+- Six defect corrections are approved on specific decision bases (DEF-03/DEC-10, DEF-06/DEC-08,
+  DEF-07/CLAR-Q-03, DEF-10/DEC-13, DEF-14/DEC-04, DEF-17/DEC-13); the general DEC-02 permission
+  was **not**
+  treated as blanket approval — the three formerly individual dispositions were closed by
+  explicit clarifications (Q-01/Q-02 retained as reference behavior; Q-03 label corrected).
+- **No approval gaps remain**: Q-01..Q-04 are closed by owner decision (doc 16 supplementary
+  section); no provisional default remains active.
 
 ## Outstanding owner items
 
-- **Clarification questions**: Q-01 (DEF-11 default hotkey dispatch order), Q-02 (DEF-12
-  eye-open cap symmetry), Q-03 (DEF-07 Demo Speech label), Q-04 (server-settings persistence).
+- **None at the decision level.** DEC-01..13 are approved and recorded; the four supplementary
+  clarifications (Q-01..Q-04) are approved and applied (doc 16 supplementary section).
 - **Owner-acknowledged unspecified sub-items**: minimum OS versions, additional CPU architectures
   (DEC-01) — pinned before platform implementation work.
-- Nothing else remains open at the decision level; DEC-01..13 are all approved and recorded.
 
 ## Evidence limitations affecting subsequent phases (post-reassessment, doc 12)
 
@@ -88,7 +89,8 @@ limitations (all reassessed, doc 12), 13 owner decisions (all approved, docs 14/
 
 ## Readiness for project-owner baseline review
 
-**Ready for baseline freeze with explicitly documented deferred verification**, subject to owner
-confirmation — see `19-baseline-readiness.md` for the full assessment, the deferred verification
-obligations, and the four non-blocking clarification questions. Baseline freeze is an owner act;
-the next authorized phase after freeze is technology evaluation (not started).
+**Ready for owner baseline freeze with explicitly documented deferred verification** — the
+baseline candidate is inventoried in `20-baseline-freeze-candidate.md`; the full assessment is in
+`19-baseline-readiness.md`. All approval gaps are closed. Baseline freeze is an owner act and
+has not been performed; the next authorized phase after freeze is technology evaluation (not
+started).
