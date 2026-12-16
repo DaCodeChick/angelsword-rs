@@ -2,10 +2,12 @@
 
 Requirement family **REQ-RENDER**. The reference technology (three.js r172, WebGL, Electron
 BrowserWindow) is implementation context, not an obligation. Requirements state observable visual
-and mathematical semantics. Visual-fidelity degree for angelsword-rs overall is DEC-06; these
-requirements are drafted as reference-derived baselines that DEC-06 may relax.
+and mathematical semantics. Visual-fidelity standard is settled by DEC-06: **faithful visual
+reproduction**; documented corrections and platform-dependent numerical differences permitted;
+pixel-identical output not mandatory where differences are visually immaterial. Visual acceptance
+thresholds await controlled runtime baselines (DEC-06 authorization; measurement pending).
 
-All requirements: approval status **Draft — pending owner review**.
+All requirements: **approval status per `17-requirement-dispositions.md`**.
 
 ## Composition and layering
 
@@ -119,8 +121,9 @@ All requirements: approval status **Draft — pending owner review**.
   view left-drag orbit (pitch clamp [0.35, 2.6]), wheel radius (clamp [1.1, 8.5]), double-middle-click
   reset within 360 ms; middle-drag character reposition on a z=0 plane with clamps x ∈ [−5.5, 5.5],
   y ∈ [−3.5, 3.5]; wheel-while-left-drag character rotation.
-- **Classification**: Reference-derived (interaction semantics); **Decision required** on whether
-  exact constants must be preserved (DEC-06).
+- **Classification**: Reference-derived (interaction semantics); **resolved (DEC-06)**: constants
+  preserved under faithful reproduction; documented corrections permitted, platform-dependent
+  numerical differences tolerated.
 - **Evidence**: research/05 §4 (pointermove 8533–8545; wheel 8567–8578; reset 8555–8558; raycast
   ~8510–8513).
 - **Dependencies**: REQ-UI-005.
@@ -128,16 +131,18 @@ All requirements: approval status **Draft — pending owner review**.
 - **Verification**: STATE; WF.
 
 ### REQ-RENDER-010 — Viewport and capture dimensions are independent
-- **Statement**: On-screen canvas framing and frame-output resolution are independent; changing the
-  output resolution changes the capture camera aspect only (reference behavior; documented as an
-  observable divergence between preview and broadcast framing — defect record 12 #6, treatment is
-  DEF-06/DEC-08).
-- **Classification**: Reference-derived (behavior); **Decision required** (treat as intended or fix —
-  DEF-06).
+- **Statement**: On-screen canvas framing and frame-output resolution are independently
+  configurable. **Amended (DEC-08)**: the reference's default (output-resolution change alters
+  the capture camera aspect only, so broadcast framing can differ from preview — defect record
+  12 #6, DEF-06) is no longer the default; the preview represents the broadcast composition by
+  default and framing is configurable per REQ-RENDER-014. This is a documented intentional
+  divergence from reference behavior.
+- **Classification**: Reference-derived (independence); amended by DEC-08 (default behavior).
 - **Evidence**: research/12 #6 (`g.resize` + `B.aspect = n/x` at 8496–8498).
-- **Dependencies**: REQ-OUTPUT-006.
-- **Acceptance**: Documented and testable framing relationship between preview and output.
-- **Verification**: STATE.
+- **Dependencies**: REQ-OUTPUT-006, REQ-RENDER-014.
+- **Acceptance**: Framing relationship between preview and output is the documented, configurable
+  one; default is output-matching.
+- **Verification**: STATE; WF.
 
 ### REQ-RENDER-011 — Background modes
 - **Statement**: The application MUST support at least two scene modes — an opaque layered backdrop
@@ -164,9 +169,26 @@ All requirements: approval status **Draft — pending owner review**.
 ### REQ-RENDER-013 — Ambient particle field (scene decoration)
 - **Statement**: The street backdrop SHOULD include a drifting ambient particle field (reference:
   36 points, radial-gradient sprite), visible in street mode and included in capture when the scene
-  is included.
-- **Classification**: Proposed (reference behavior; decorative — owner may drop, DEC-06/DEC-11).
+  is included. **Resolved (DEC-11)**: decorative effects are in first stable release scope; the
+  "owner may drop" option is closed.
+- **Classification**: Reference-derived; in scope per DEC-11.
 - **Evidence**: research/05 §1 (`Un` 7384+); research/00 component table.
 - **Dependencies**: REQ-RENDER-011.
-- **Acceptance**: If implemented, particles update and appear only in street mode.
+- **Acceptance**: Particles update and appear only in street mode; visual acceptance deferred to
+  baselines.
 - **Verification**: VIS (deferred).
+
+### REQ-RENDER-014 — Configurable preview/capture framing (new — DEC-08)
+- **Statement**: The application MUST provide configurable preview/capture framing: the preview
+  represents the broadcast composition **by default**; independent preview and capture framing
+  MUST be permitted; fit, crop, and letterbox behavior MUST be configurable; intended avatar
+  proportions MUST be preserved across different aspect ratios; framing differences between
+  preview and output MUST be predictable and documented for the user. Intentional improvement
+  over the reference's default framing behavior while retaining independent framing capability.
+- **Classification**: Owner-decision derived (DEC-08); not reference-derived.
+- **Evidence**: `16-owner-approval-record.md` DEC-08.
+- **Dependencies**: REQ-RENDER-010, REQ-OUTPUT-002.
+- **Acceptance**: Default framing matches output composition at every supported resolution;
+  each fit/crop/letterbox mode produces the documented result; avatar proportions preserved in
+  all modes; behavior deterministic under resolution changes.
+- **Verification**: STATE; WF.

@@ -6,8 +6,8 @@ review) that the reference contains **no generative AI and no in-app model autho
 validated import, and verification via debug hooks (research/08 §4).
 
 Requirements below therefore cover import, validation, security, and lifecycle — not generation.
-Any generative capability would be new scope requiring explicit owner authorization (DEC-12); no
-requirement proposes one.
+DEC-12 records generative/AI-assisted creation as a deferred future candidate (FC-02);
+no requirement proposes one, and no speculative infrastructure may be introduced for it.
 
 AI-component inventory (for the record, per research/08 §3):
 
@@ -17,7 +17,7 @@ AI-component inventory (for the record, per research/08 §3):
 | FFT viseme classifier | Hand-tuned heuristic, fixed weights — **not learned** | REQ-TRACK-008 |
 | Idle/demo behaviors | Procedural | REQ-ANIM-011/012 |
 
-All requirements: approval status **Draft — pending owner review**.
+All requirements: **approval status per `17-requirement-dispositions.md`**.
 
 ### REQ-MODEL-001 — Import via file archive or folder
 - **Statement**: The application MUST import a model package from either an archive file or a folder
@@ -104,35 +104,38 @@ All requirements: approval status **Draft — pending owner review**.
 - **Acceptance**: Import → appears with imported marker → remove → gone from picker and disk.
 - **Verification**: WF.
 
-### REQ-MODEL-008 — Session-only fallback import (reference behavior divergence)
+### REQ-MODEL-008 — Session-only fallback import (superseded — DEC-01)
 - **Statement**: The reference's non-persistent host path imports models as session-only blob
   resources (marked "(Web session)!") rather than persisting them (research/12 #16, judged
-  intentional). angelsword-rs SHOULD define one import-persistence behavior; retaining two divergent
-  persistence modes is **Decision required** (DEC-02/DEC-11) unless a web-hosted deployment is in
-  scope (DEC-01).
-- **Classification**: Reference-derived (behavior exists); **Decision required** (treatment).
+  intentional). **Disposition (DEC-01)**: angelsword-rs is a desktop application on macOS,
+  Windows, and Linux; no web-session host exists in scope, so this reference behavior is
+  **inapplicable**. A single persistent import behavior (REQ-MODEL-005) is the sole obligation.
+  Identifier preserved; not deleted (DEF-16 closed as inapplicable).
+- **Classification**: Reference-derived (behavior existed); superseded by DEC-01 scope.
 - **Evidence**: research/12 #16; research/04 §5 (blob lifecycle `Ei()` 7893).
-- **Dependencies**: DEC-01.
-- **Acceptance**: Per DEC outcome, single documented persistence behavior verified.
-- **Verification**: WF (post-decision).
+- **Dependencies**: DEC-01 (settled).
+- **Acceptance**: Import always persists (REQ-MODEL-005); no session-only import mode exists.
+- **Verification**: WF.
 
 ### REQ-MODEL-009 — Authoring-loop verifiability
-- **Statement**: The application SHOULD provide a supported, documented way to load and verify an
-  externally authored manifest without shipping a full editor UI (reference analog: QA hook
-  `loadCustomManifestForQa`, 8787). Whether a production build exposes such hooks is **Decision
-  required** (the reference exposes 41 debug hooks ungated in production — defect 12 #10, DEF-10).
-- **Classification**: Proposed (supported verification path); **Decision required** (DEF-10).
+- **Statement**: The application MUST provide a supported, documented way to load and verify an
+  externally authored manifest without shipping a full editor UI. **Resolved (DEC-13)**: this is
+  delivered through the development/test-build QA surface (deterministic manifest loading and
+  inspection); production builds expose **no** advanced QA manipulation interface (the reference's
+  41 ungated production hooks — defect 12 #10, DEF-10 — are corrected, not inherited).
+- **Classification**: Proposed (supported verification path); resolved by DEC-13.
 - **Evidence**: research/08 §4; research/03 §5; research/12 #10.
-- **Dependencies**: REQ-NFR-010 (testability).
-- **Acceptance**: Per DEC outcome: either (a) documented debug/QA interface exists and is gated, or
-  (b) no interface exists and external verification is via import only.
+- **Dependencies**: REQ-NFR-010 (testability), REQ-NFR-008.
+- **Acceptance**: Dev/test builds can load and inspect an external manifest via the QA surface;
+  production builds expose no such interface (inspection test).
 - **Verification**: INS; WF.
 
 ### REQ-MODEL-010 — Import error reporting
 - **Statement**: Import failures (validation, extraction, install) MUST produce a specific,
   user-visible error identifying the failure class; no silent partial imports.
 - **Classification**: Proposed (the reference surfaces import errors through status text; a
-  structured error taxonomy is an improvement, not reference behavior).
+  structured error taxonomy is an improvement, not reference behavior); **approved (DEC-11)** as
+  part of the approved model import workflows.
 - **Evidence**: research/11 §5 (status-text error pattern); no reference requirement for taxonomy.
 - **Dependencies**: REQ-MODEL-003/004.
 - **Acceptance**: Each failure fixture yields a distinct, actionable message.

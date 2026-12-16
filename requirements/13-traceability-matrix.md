@@ -3,7 +3,15 @@
 Every requirement ID, its evidence citation (research corpus document/section), the primary-evidence
 anchor where a precise equation/constant/protocol field matters, verification method, and
 classification flags. "DR-flag" = reference-derived but carries a decision cross-reference;
-"DEC-nn" points into `14-owner-decisions.md`; "UL-nn" into `12-evidence-limitations.md`.
+"DEC-nn" points into `14-owner-decisions.md` (outcomes in `16-owner-approval-record.md`);
+"UL-nn" into `12-evidence-limitations.md`.
+
+**Phase 2B note**: the Class column preserves the Phase 2A evidence classification; DEC flags
+marked "DR"/"EL" there are now **resolved** — per-requirement approval status and amendments are
+authoritative in `17-requirement-dispositions.md`. The six new requirements (AVATAR-014,
+RENDER-014, TRACK-018, OUTPUT-011, INPUT-007, NFR-015) are owner-decision derived (provenance:
+`16-owner-approval-record.md`), not reference-derived; their rows cite the decision instead of a
+research anchor.
 
 Anchor convention: renderer line numbers refer to the beautified reference bundle as cited by the
 corpus (`work/beautified/index.beauty.js`); `main.cjs`/`vbridgerServer.cjs`/`spout_sender.py` lines
@@ -25,7 +33,8 @@ as cited by the corpus. Anchors are traceability aids; the research corpus remai
 | AVATAR-010 | research/04 §1; 05 §4 | `js(n)` 7644–7646 | STATE | RD |
 | AVATAR-011 | research/03 §6; 10 §2 | token `Ai` 7787/7820; error 7817 | STATE; WF | RD |
 | AVATAR-012 | research/11 §2 | `Ei()` 7893; teardown 8633–8634; 6688 | PERF; INS | RD, DR-flag DEC-09 |
-| AVATAR-013 | research/04 §6; 01 §4 | 39/39 set-difference | STATIC-ASSET; VIS | DR (DEC-03) |
+| AVATAR-013 | research/04 §6; 01 §4 | 39/39 set-difference | STATIC-ASSET; VIS | DR (DEC-03 — resolved) |
+| AVATAR-014 | DEC-03 (16-owner-approval-record) | — | STATIC-ASSET; I/O | Owner-decision derived (new) |
 
 ## REQ-RENDER (03-rendering.md)
 
@@ -43,7 +52,8 @@ as cited by the corpus. Anchors are traceability aids; the research corpus remai
 | RENDER-010 | research/12 #6 | 8496–8498 | STATE | RD, DR-flag DEC-08 |
 | RENDER-011 | research/05 §1–2 | `$s` 7660; 8997 | STATE; WF | RD |
 | RENDER-012 | research/05 §5; 09 §2 | 9006–9014 | STATE | RD |
-| RENDER-013 | research/05 §1 | `Un` 7384+ | VIS | P |
+| RENDER-013 | research/05 §1 | `Un` 7384+ | VIS | P → in scope (DEC-11) |
+| RENDER-014 | DEC-08 (16-owner-approval-record) | — | STATE; WF | Owner-decision derived (new) |
 
 ## REQ-ANIM (04-animation-and-deformation.md)
 
@@ -86,6 +96,7 @@ as cited by the corpus. Anchors are traceability aids; the research corpus remai
 | TRACK-015 | research/07 §6 | 6041–6048, 6060–6105, 6107+ | MAT | RD |
 | TRACK-016 | research/07 §6 | 5913–5922 | STATE | RD |
 | TRACK-017 | research/07 §6 | 5880–5882 | MAT | RD |
+| TRACK-018 | DEC-04 (16-owner-approval-record); contrast research/11 §1 | main.cjs:644 | PROTO/STATE | Owner-decision derived (new) |
 
 ## REQ-INPUT (05-tracking-and-input.md)
 
@@ -97,6 +108,7 @@ as cited by the corpus. Anchors are traceability aids; the research corpus remai
 | INPUT-004 | research/07 §7 (AUD-L7/L10) | 8596–8623; 8583–8592 | STATE; WF | RD |
 | INPUT-005 | research/10 §2; 07 §5 | 8211–8212, 8406–8408 | WF | RD |
 | INPUT-006 | research/10 §2; 11 §2; 12 #19 | `In.stop()` 7109–7125 | WF | RD |
+| INPUT-007 | DEC-11 (16-owner-approval-record) | — | STATE; WF | Owner-decision derived (new) |
 
 ## REQ-MODEL (06-model-creation-and-import.md)
 
@@ -127,6 +139,7 @@ as cited by the corpus. Anchors are traceability aids; the research corpus remai
 | OUTPUT-008 | research/05 §5; 09 §5 (AUD-L15) | 6567–6583 | STATE | RD |
 | OUTPUT-009 | research/09 §6; 11 §1 | restart ≤2/1500 ms; 400 ms | STATE; WF | RD |
 | OUTPUT-010 | research/10 §2; 09 §3–4 | 8300–8345; name regex | INS; WF | RD |
+| OUTPUT-011 | DEC-05 (16-owner-approval-record); research/09 §4/§7 | — | Platform interop (deferred) | Owner-decision derived (new) |
 
 ## REQ-UI (08-interface-and-workflows.md)
 
@@ -175,7 +188,8 @@ as cited by the corpus. Anchors are traceability aids; the research corpus remai
 | NFR-011 | research/02; 12 #3 | license inventory | INS | P |
 | NFR-012 | (absence in research/10) | — | Unresolved | P (open) |
 | NFR-013 | research/01 §1 | unsigned exe note | — | DR (DEC-01/10) |
-| NFR-014 | research/02 | authorship fields | INS | DR (DEC-10) |
+| NFR-014 | research/02 | authorship fields | INS | DR (DEC-10 — resolved) |
+| NFR-015 | DEC-13 (16-owner-approval-record) | contrast research/12 #10/#17 | INS; WF | Owner-decision derived (new) |
 
 ## REQ-COMPAT (10-compatibility.md)
 
@@ -191,5 +205,6 @@ as cited by the corpus. Anchors are traceability aids; the research corpus remai
 | COMPAT-008 | Settings | DEC-02 | Recommended: not required | DR |
 
 **Coverage check**: every requirement ID in docs 02–10 appears exactly once above; every
-reference-derived row cites a research corpus document. Totals and classification counts are
-tabulated in `15-requirements-summary.md`.
+reference-derived row cites a research corpus document; every new row cites its owner-decision
+provenance. Totals and approval-status counts are tabulated in `15-requirements-summary.md`
+and `17-requirement-dispositions.md` (132 identifiers after Phase 2B).

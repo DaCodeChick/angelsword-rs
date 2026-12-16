@@ -1,126 +1,124 @@
 # 10 — Compatibility Analysis
 
-Requirement family **REQ-COMPAT**. Compatibility is analyzed per dimension; each dimension separates
-(1) what the reference establishes, (2) what compatibility would mean observably, (3) what is
-statically verifiable, (4) what requires runtime comparison, and (5) what remains an owner decision
-(the requiredness of each dimension is DEC-02; sub-questions DEC-03/04/05/06/07).
+Requirement family **REQ-COMPAT**. Compatibility is analyzed per dimension. The overall
+ambition is settled by DEC-02 (**faithful re-engineering**: preserve functionality, mathematical
+behavior, visual characteristics, and avatar asset compatibility; documented improvements and
+corrections permitted; incidental implementation constraints not inherited), refined per
+dimension by DEC-03..08. Approval status per dimension: `17-requirement-dispositions.md`.
 
-**Compatibility never means reproducing the reference's internal architecture** (Electron, three.js,
-PyInstaller helper, minified structure are not compatibility surfaces).
+**Compatibility never means reproducing the reference's internal architecture** (Electron,
+three.js, PyInstaller helper, minified structure are not compatibility surfaces). Where a
+dimension's approved standard is *not* exact equivalence, that is stated explicitly; no exact
+compatibility is claimed where the owner approved a different standard.
 
-## Dimension summary
+## Dimension summary (Phase 2B)
 
-| # | Dimension | Required? | Decision |
-|---|---|---|---|
-| C1 | Avatar asset compatibility | Open | DEC-03 |
-| C2 | Manifest/configuration compatibility | Open | DEC-03 |
-| C3 | Tracking protocol compatibility | Open | DEC-04 |
-| C4 | Animation behavior compatibility | Open | DEC-07 |
-| C5 | Rendering / visual compatibility | Open | DEC-06 |
-| C6 | Frame-output interoperability | Open | DEC-05 |
-| C7 | User workflow compatibility | Partially established | DEC-11 |
-| C8 | Settings compatibility | Open (low stakes) | DEC-02 |
+| # | Dimension | Required? | Approved standard | Decision |
+|---|---|---|---|---|
+| C1 | Backward-compatible avatar loading | Yes | Backward-compatible extended format | DEC-03 |
+| C2 | Extended format capabilities (manifest/config + extensions) | Yes | Additive, documented extensions | DEC-03 |
+| C3 | External tracking protocol compatibility | Yes (all three) | Functional compatibility with two documented divergences | DEC-04 |
+| C4 | Animation behavior compatibility | Yes | Numerical fidelity with deliberate corrections | DEC-07 |
+| C5 | Rendering / visual compatibility | Yes | Faithful reproduction; pixel-identity not mandatory | DEC-06 |
+| C6 | Frame-output interoperability | Yes | Platform-appropriate; Spout2 retained on Windows | DEC-05 |
+| C7 | User workflow compatibility | Yes | Goal-level compatibility with approved improvements | DEC-11/08 |
+| C8 | Settings compatibility | No | Not required (recorded) | DEC-02 |
 
-### REQ-COMPAT-001 — Avatar asset compatibility (C1)
-- **Reference establishes**: A concrete avatar package (manifest + 39 PNG parts, 1:1) and the
-  layer-schema semantics of research/04 §1. Whether third-party "CutieLab-format" models exist in
-  the wild is **not established** by the corpus.
-- **Compatibility means**: A package authored to the reference manifest/rig/sprite schema loads in
-  angelsword-rs and renders with equivalent structure (layers, anchors, rig behavior).
-- **Static verification**: Schema parse/load of the reference package and schema-conformant fixtures.
-- **Runtime verification**: Visual equivalence — **blocked**: no reference imagery exists (UL-07);
-  any visual baseline must be captured by running the reference, which requires owner authorization
-  (executing untrusted binaries is currently prohibited).
-- **Owner decision**: DEC-03. If required, the schema in REQ-AVATAR-002..010 is the compatibility
-  contract; note the hardcoded bundled-model coupling (REQ-ANIM-015) limits true third-party
-  neutrality even in the reference.
+### REQ-COMPAT-001 — Backward-compatible avatar loading (C1)
+- **Approved standard**: Existing reference-format avatar packages (manifest + parts + optional
+  rig/sprites/camera presets) MUST load directly in angelsword-rs **without mandatory
+  conversion** and render with equivalent structure (layers, anchors, rig behavior) — DEC-03.
+  The built-in reference package (manifest + 39 part PNGs, 1:1 verified) plus the canonical
+  fixture of REQ-AVATAR-013 are the acceptance fixtures.
+- **Verification**: STATIC-ASSET schema/load tests now statable; visual-equivalence acceptance
+  deferred to controlled runtime baselines (UL-07; DEC-06 authorization obtained, measurement
+  pending).
+- **Boundary**: Compatibility of *extended* (angelsword-rs) packages with the original
+  application is not a requirement (DEC-03). Third-party "CutieLab-format" ecosystem existence
+  remains unestablished by the corpus; the obligation is format-level, not ecosystem-level.
+- Note: the reference's own hardcoded bundled-model coupling (REQ-ANIM-015) limits true
+  third-party neutrality even in the reference; REQ-ANIM-015's derivation default (SHOULD)
+  addresses this for imported packages.
 
-### REQ-COMPAT-002 — Manifest and configuration compatibility (C2)
-- **Reference establishes**: The full key inventory (research/04 §1) including keys the built-in
-  manifest does not use (`defaultScene`, `worldHeight` default 2.55, `angleRig(File)`,
-  `mouthSprites`, `standardToggleSfx`, `customToggles`, `cameraPresets`, `baseOpacity`, segX/segY).
-- **Compatibility means**: All recognized keys parse with reference defaults and semantics; unknown
-  keys are ignored (reference sanitizers strip dangerous keys — that behavior is security,
-  REQ-NFR-007, and should be preserved).
-- **Static verification**: Key-by-key parse tests against synthesized manifests.
-- **Runtime verification**: Semantic effects (defaults applied) — state-introspection comparison.
-- **Owner decision**: Folded into DEC-03.
+### REQ-COMPAT-002 — Manifest/configuration semantics and extensions (C2)
+- **Approved standard**: The full reference key inventory (research/04 §1, including keys the
+  built-in manifest does not use) parses with reference defaults and semantics; unknown keys
+  ignored; dangerous-key stripping preserved (security, REQ-NFR-007). angelsword-rs MAY extend
+  the format per REQ-AVATAR-014: extensions MUST be documented and MUST NOT compromise
+  reference-format package compatibility. Extension versioning and schema mechanics are
+  deferred to architecture design (DEC-03).
 
-### REQ-COMPAT-003 — Tracking protocol compatibility (C3)
-- **Reference establishes**: Wire-level behavior of three external protocols (research/07 §1–3):
-  VTS-plugin WebSocket (bounds, auth flows, parameter names), VTS-Mobile UDP polling, iFacialMocap
-  UDP. Only the WS protocol's parameter vocabulary is documented in the corpus; UDP packet formats
-  are not further specified — protocol fixtures would need acquisition (future evidence task).
-- **Compatibility means**: The listed peer applications can drive an angelsword-rs avatar with
-  equivalent parameter interpretation.
-- **Static verification**: Server bounds/limits conformance against REQ-TRACK-002/004; alias-table
-  equivalence (REQ-TRACK-011).
-- **Runtime verification**: Interop tests with real peers or recorded packet captures (fixtures
-  not in evidence base).
-- **Owner decision**: DEC-04 (which peers, if any). The unified mapper's alias handling means
-  internal parameter semantics are already fixed by REQ-TRACK-011..017.
+### REQ-COMPAT-003 — External tracking protocol compatibility (C3)
+- **Approved standard**: All three integrations required (DEC-04): VTube Studio plugin protocol
+  (VBridger), VTube Studio Mobile, iFacialMocap — plus local webcam/mic. Compatibility standard
+  is **functional** (peers drive an angelsword-rs avatar with equivalent parameter
+  interpretation per REQ-TRACK-011..017), **with two approved intentional divergences**:
+  1. Connection approval is explicit by default (reference: auto-approve ON — DEF-14 corrected).
+  2. Network accessibility is configurable and restricted by default (REQ-TRACK-018).
+  These divergences are documented compatibility boundaries, not defects.
+- **Verification**: Server bounds/limits conformance statable from the corpus; real-peer or
+  recorded-capture interop tests need fixtures — UDP packet formats are not documented beyond
+  bounds in the corpus (fixture acquisition is a deferred evidence task). Protocol-specific
+  authorization and source-validation behavior is defined during architecture planning
+  (DEC-04); connectionless (UDP) protocols are not assumed to have connection-approval
+  semantics identical to the connection-oriented WS protocol.
 
 ### REQ-COMPAT-004 — Animation behavior compatibility (C4)
-- **Reference establishes**: Exact integrator, 35-channel spring table, jump/walk constants,
-  coupling formulas, idle/demo cycles (research/06; all Verified as source).
-- **Compatibility means** (two distinct options the owner must choose between):
-  (a) **Numerical equivalence** — same equations and constants produce the same state series for
-  the same inputs (testable via MAT once constants are transcribed);
-  (b) **Functional equivalence** — same qualitative behavior (bounce, sway, squash/stretch feel)
-  without constant-level identity.
-- **Static verification**: None (behavioral).
-- **Runtime verification**: Deterministic stepping comparisons (REQ-RUNTIME-003).
-- **Owner decision**: DEC-07. "Felt behavior" quality was never observed in the reference (UL-07),
-  so even option (a) delivers unverified *perceived* fidelity.
+- **Approved standard**: **Numerical equivalence** (DEC-07 option (a)): same equations,
+  constants, units, coordinate conventions, update ordering, clamps, and state transitions —
+  the accepted research mathematics (REQ-ANIM, REQ-TRACK formula families) is the default
+  behavioral contract, verified by deterministic mathematical regression (impl-test vectors;
+  35-spring constant table transcription is future work). Documented defect corrections and
+  explicitly approved improvements are permitted; approximation for convenience is not.
+- **Boundaries**: Numerical tolerances are not yet fixed (subject to review); individual
+  unresolved dispositions (DEF-12 eye-cap asymmetry) remain pending (Q-02). "Felt behavior"
+  was never observed in the reference (UL-07), so numerical equivalence delivers unverified
+  *perceived* fidelity — a known, accepted boundary of this standard.
 
 ### REQ-COMPAT-005 — Rendering / visual compatibility (C5)
-- **Reference establishes**: Compositing semantics (blending, color spaces, sampling), camera
-  values, preset table (research/05). The procedural mouth shader is source-complete but
-  visually unverified (UL-08).
-- **Compatibility means**: For equivalent rig/physics state, the rendered image matches within an
-  agreed tolerance — or, weakly, "same visual class" (2.5D layered anime avatar, same alpha
-  semantics).
-- **Static verification**: Pipeline configuration inspection (color spaces, blending, filtering).
-- **Runtime verification**: **Blocked on a reference visual baseline** — requires executing the
-  reference or obtaining reference imagery (owner authorization; currently prohibited —
-  UL-07/DEF none; this is a constraint, not a defect).
-- **Owner decision**: DEC-06 (fidelity degree) and the authorization question embedded in it.
+- **Approved standard**: **Faithful visual reproduction** (DEC-06): preserve layer composition,
+  deformation, rendering semantics, texture sampling, transparency, and color behavior.
+  Documented corrections and platform-dependent numerical differences permitted. **Pixel-identical
+  output is not mandatory** where differences are visually immaterial — exact pixel equivalence
+  is not claimed as the standard.
+- **Verification**: Pipeline-configuration inspection statable now. Visual acceptance requires
+  controlled runtime reference baselines (DEC-06 authorization; measurement **not yet
+  performed** — UL-07/UL-08) and comparison criteria that must not be invented. Acceptance
+  thresholds are therefore **deferred verification**, not approved numbers.
 
 ### REQ-COMPAT-006 — Frame-output interoperability (C6)
-- **Reference establishes**: RGBA8 frames with mode-dependent alpha semantics (REQ-OUTPUT-003),
-  Spout2 delivery, consumer guidance (research/09). End-to-end orientation semantics Partially
-  Unresolved (UL-02).
-- **Compatibility means**: Two distinguishable targets: (a) OBS (or any consumer) can capture an
-  angelsword-rs stream with correct alpha — achievable via Spout2 *or* any mechanism OBS supports
-  (e.g. NDI, virtual camera — technology evaluation's concern); (b) byte-level protocol identity
-  with the reference helper pipeline — only meaningful if DEC-05 chooses exact Spout2-wire
-  compatibility.
-- **Static verification**: Alpha-semantics contract tests (MAT on synthetic pixels).
-- **Runtime verification**: Consumer-side capture test; orientation test (REQ-OUTPUT-004) — also
-  blocked on UL-02 for *reference-matching* orientation, not for self-consistent orientation.
-- **Owner decision**: DEC-05.
+- **Approved standard**: **Platform-appropriate broadcast interoperability** (DEC-05): OBS and
+  compatible compositing applications can consume transparent avatar frames on all supported
+  desktop platforms; **Windows Spout2 compatibility retained**; suitable macOS/Linux output
+  capabilities provided (mechanisms deferred to technology evaluation). Correct alpha semantics
+  (REQ-OUTPUT-003) on every platform; frame orientation explicitly defined, documented, and
+  verified per mechanism (REQ-OUTPUT-004/011).
+- **Explicitly not required**: byte-level identity with the reference helper pipeline; exact
+  reproduction of incidental reference orientation transformations (UL-02 is not blocking).
+- **Verification**: Alpha-contract tests on synthetic pixels statable now; consumer-side capture
+  and orientation tests are platform-specific interoperability tests (deferred).
 
 ### REQ-COMPAT-007 — User workflow compatibility (C7)
-- **Reference establishes**: The workflow inventory of research/10 §3 (broadcast, import, manual
-  posing) and control-group coverage (research/10 §2).
-- **Compatibility means**: A returning user can accomplish the same goals; control placement and
-  visual design may differ.
-- **Static/ runtime verification**: Workflow verification (WF) per REQ-UI items.
-- **Owner decision**: DEC-11 (initial release scope determines which workflows ship). No
-  requirement demands pixel-level UI reproduction (explicitly out of scope; DEC-06 covers visual
-  fidelity of the *render*, DEC-11 covers UI scope).
+- **Approved standard**: Goal-level (DEC-11/DEC-02): a returning user can accomplish the same
+  goals — broadcast, import, manual posing, expression/toggle control, tracking configuration —
+  on the first stable release (Apple Silicon macOS). Control placement and visual design may
+  differ. Three **approved intentional improvements** shape workflows away from the reference
+  default: output-matching preview framing (DEC-08), user-remappable hotkeys (DEC-11), and a
+  user-facing pause control (DEC-11). No requirement demands pixel-level UI reproduction; exact
+  UI visual reproduction is **not** an authorized requirement (DEC-02 boundary).
+- **Verification**: WF per REQ-UI items (implementation phase).
 
 ### REQ-COMPAT-008 — Settings compatibility (C8)
-- **Reference establishes**: localStorage key set (research/03 §4) — an internal storage detail,
-  not a user contract. No importable settings-file format exists in the reference.
-- **Compatibility means**: Effectively none required — settings are re-enterable through the UI.
-  Migrating a reference user's stored preferences would require reading browser storage from the
-  reference installation; no evidence establishes user demand.
-- **Owner decision**: DEC-02 (recommended: treat as not required; recorded for completeness).
+- **Approved standard**: **Not required** (recorded for completeness; DEC-02 authorizes no
+  migration obligation and the corpus establishes no importable settings format — the reference's
+  localStorage keys are an internal storage detail). Settings are re-enterable through the UI.
+  Reading a reference installation's browser storage is not required and not proposed.
+- Related open sub-question (does not create an obligation): whether angelsword-rs server-side
+  settings persist across restarts — Q-04, REQ-UI-012.
 
 ## Cross-dimension note
 
-No compatibility claim in any dimension may be *accepted* until a runtime baseline exists, because
-the reference was never executed (UL-07). Static conformance (schema, protocol bounds, formulas) is
-verifiable now; visual/perceptual claims are not. Requirements above are drafted so acceptance
-criteria state exactly which kind of verification applies when.
+No perceptual compatibility claim (C1 visual equivalence, C5) may be *accepted* until controlled
+runtime baselines exist and comparison criteria are agreed (UL-07; DEC-06 authorization in hand,
+measurement pending). Static conformance (schema, protocol bounds, formulas, alpha contracts) is
+verifiable now. Requirements above state exactly which verification applies to which claim.

@@ -1,5 +1,9 @@
 # 01 — Product Scope
 
+**Phase 2B status: scope approved.** Owner decisions DEC-01 (platforms), DEC-02 (compatibility
+ambition), DEC-11 (initial release scope), and DEC-12 (future functionality) are recorded in
+`16-owner-approval-record.md`; requirement-level status in `17-requirement-dispositions.md`.
+
 ## Purpose
 
 angelsword-rs is a re-engineered application in the class of the reference product
@@ -8,13 +12,13 @@ avatar, drives it from face-tracking sources (including local webcam and microph
 emits composited video frames with alpha for consumption by external broadcast/compositing
 applications (reference: research/14 "What the product is").
 
-The reference establishes the product category, feature inventory, and behavioral baseline. It does
-**not** by itself authorize any feature for angelsword-rs; scope commitments require owner
-decisions (14-owner-decisions.md).
+The reference establishes the product category, feature inventory, and behavioral baseline.
+Scope commitments require owner decisions (14-owner-decisions.md / 16-owner-approval-record.md);
+those decisions are now recorded.
 
-## Product boundaries (proposed draft)
+## Product boundaries (approved)
 
-In scope (pending DEC-01/DEC-02):
+In scope (DEC-01, DEC-02, DEC-11):
 
 - Avatar representation from declarative manifests plus layered image assets.
 - Real-time layered rendering of the avatar with transparency suitable for compositing.
@@ -25,15 +29,15 @@ In scope (pending DEC-01/DEC-02):
 - Frame output with alpha for external applications.
 - A desktop user interface covering the reference workflow set.
 
-Out of scope (established absence or owner-deferred):
+Out of scope / deferred (DEC-12; register `18-future-candidates.md`):
 
 - **Generative AI / in-app model authoring.** Verified absent from the reference (research/08 §1);
-  no requirement proposes it. Any such feature would be new scope requiring explicit owner
-  authorization (DEC-12).
+  recorded as deferred future candidate FC-02 (AI-assisted creation) / FC-01 (editor) — not
+  committed, not first-release scope.
 - Model editing UI. The reference's authoring loop is external authoring + validated import +
-  debug-hook verification (research/08 §4); an in-app editor is not a reference requirement.
+  debug-hook verification (research/08 §4); an in-app editor is deferred candidate FC-01.
 - Speech synthesis / TTS. Verified absent; the reference's "Demo Speech" is a procedural mouth
-  animation with no audio (research/06 §9, 10 §3.3).
+  animation with no audio (research/06 §9, 10 §3.3); deferred candidate FC-03.
 
 ## Feature inventory (from accepted research)
 
@@ -48,35 +52,41 @@ Out of scope (established absence or owner-deferred):
 | Interface & workflows | research/10 | 08 |
 | Runtime behavior | research/03, 11 | 09 |
 
-## Known external integrations (reference establishes; treatment = owner decision)
+## Known external integrations (approved for interoperability)
 
 - **Tracking peers**: VBridger (VTube Studio plugin protocol over WebSocket), VTube Studio Mobile
-  (UDP polling), iFacialMocap (UDP listen) — research/07 §1–3.
+  (UDP polling), iFacialMocap (UDP listen) — research/07 §1–3. **All three retained** (DEC-04),
+  with restricted-by-default network policy and explicit-approval defaults (REQ-TRACK-018).
 - **Frame consumers**: Spout2 shared texture, consumed by OBS "Spout2 Capture" with Straight Alpha —
-  research/09 §4, §7.
-- Whether angelsword-rs must interoperate with these peers/consumers, and via which mechanisms, is
-  DEC-04 (tracking interop) and DEC-05 (frame-output interop). The reference's Spout mechanism is
-  one implementation of a general need: deliver synchronized RGBA frames to a compositing app.
+  research/09 §4, §7. Spout2 compatibility retained **on Windows**; platform-appropriate output
+  on macOS/Linux required (DEC-05, REQ-OUTPUT-011); mechanisms deferred to technology evaluation.
+- The reference's Spout mechanism is one implementation of a general need: deliver synchronized
+  RGBA frames to a compositing app.
 
-## Platform context
+## Platform context (approved — DEC-01)
 
 The reference is a Windows x64 distribution; Spout2 is a Windows technology; several reference
-behaviors (PowerShell fallback, Windows reserved names) are platform-specific (research/01, 02, 08).
-Intended platform support for angelsword-rs is **not established** and is owner decision DEC-01. No
-platform is assumed here beyond what DEC outcomes will fix.
+behaviors (PowerShell fallback, Windows reserved names) are platform-specific (research/01, 02,
+08). Approved platform scope: **macOS, Windows, and Linux**; Apple Silicon macOS is the primary
+development and initial stable release target; Windows and Linux are eventual supported
+platforms (no simultaneous initial releases required). Minimum OS versions and additional CPU
+architectures remain unspecified (open sub-item, `19-baseline-readiness.md`).
 
-## Scope categories
+## Scope categories (Phase 2B)
 
-- **Approved scope**: none at the feature level yet. Owner-approved inputs so far: this assignment
-  itself (Phase 2 requirements definition) and the accepted research baseline.
-- **Proposed scope**: the boundary list above.
-- **Excluded scope**: generative AI, in-app model editor, TTS (absent from reference; not proposed).
-- **Deferred scope**: everything downstream of DEC-* resolutions.
+- **Approved scope**: the boundary list above, per DEC-01/02/11, including the DEC-11 initial
+  stable release feature list (recorded in `16-owner-approval-record.md` DEC-11) on Apple
+  Silicon macOS.
+- **Proposed scope**: none outstanding — all draft proposals were resolved by the decisions.
+- **Excluded scope**: none absolute; generative AI, in-app editor, and TTS are deferred
+candidates (FC-01..03), not prohibitions.
+- **Deferred scope**: DEC-12 candidates and partially deferred enhanced accessibility
+  (`18-future-candidates.md`); signing/packaging technology (DEC-10).
 - **Unresolved scope**: items blocked by UL-* evidence limits (requirements/12) — notably
-  end-to-end frame orientation semantics and physical head-pose axis correspondence.
+  physical head-pose axis correspondence (UL-05); frame orientation is no longer unresolved for
+  compatibility purposes (DEC-05 released UL-02 from blocking status).
 
 ## Approval status
 
-This document is a **draft product-scope statement**. No feature is committed. The owner review
-resolves DEC-01 (platform), DEC-02 (compatibility degree), DEC-11 (initial release scope) and
-DEC-12 (future functionality), after which a frozen scope baseline can be declared.
+The product-scope baseline is **approved per DEC-01/02/11/12** and consolidated in
+`16-owner-approval-record.md`. Baseline freeze is an owner act (`19-baseline-readiness.md`).

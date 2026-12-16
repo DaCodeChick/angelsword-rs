@@ -1,99 +1,94 @@
-# 15 — Requirements Summary and Readiness
+# 15 — Requirements Summary and Readiness (Phase 2B)
 
 ## Coverage against the accepted research corpus
 
-All 15 accepted research documents are covered; each contributed to at least one requirement family
-or limitation entry:
+All 15 accepted research documents remain covered; the coverage table of the Phase 2A draft is
+unchanged in substance (each research doc contributed to at least one requirement family or
+limitation entry — see `git` history of this document at revision `8a1b737` for the table).
+Phase 2B added six owner-decision-derived requirements whose provenance is the decision record
+(`16-owner-approval-record.md`) rather than the corpus, by design.
 
-| Research doc | Covered by |
-|---|---|
-| 00 index | Baseline revisions (00-index), evidence-class inheritance, component context |
-| 01 distribution inventory | DEC-01/DEC-10 context, REQ-NFR-013/014, DEF-01/02 |
-| 02 dependencies & licensing | REQ-NFR-011, REQ-NFR-014, DEF-03, DEC-10 |
-| 03 architecture | REQ-RUNTIME-001..005, REQ-AVATAR-011/012, REQ-UI-001/011/012, REQ-NFR-008 |
-| 04 avatar representation | REQ-AVATAR-001..013, REQ-MODEL-002 |
-| 05 rendering pipeline | REQ-RENDER-001..013, REQ-OUTPUT-001/003/008 |
-| 06 animation & deformation | REQ-ANIM-001..015 |
-| 07 tracking & input | REQ-TRACK-001..017, REQ-INPUT-001..006 |
-| 08 model creation & AI | REQ-MODEL-001..010, requirements/06 AI inventory, REQ-NFR-009 |
-| 09 frame output & Spout | REQ-OUTPUT-001..010 (incl. transport record) |
-| 10 interface & workflows | REQ-UI-001..014 |
-| 11 runtime & resources | REQ-RUNTIME-001..006, REQ-NFR-003..006 |
-| 12 observed defects | requirements/11 (DEF-01..19, 1:1) |
-| 13 unresolved findings | requirements/12 (UL-01..09) |
-| 14 research summary | Scope and inventory cross-checks (requirements/01) |
+## Requirement counts (Phase 2B)
 
-## Requirement counts
+126 original identifiers preserved + 6 new = **132** total. Per-requirement approval status is
+authoritative in `17-requirement-dispositions.md`; evidence classification is preserved from
+Phase 2A and kept separate from approval.
 
-Primary classification per requirement (flags noted in 13-traceability-matrix do not change the
-primary count; mixed requirements are counted under their dominant classification with the mix
-noted in the matrix):
+| Family | Total | Approved — binding | Approved — deferred verification | Approved — deferred numerical thresholds | Superseded | Excluded |
+|---|---|---|---|---|---|---|
+| REQ-AVATAR | 14 | 8 | 5 | 1 | — | — |
+| REQ-RENDER | 14 | 9 | 5 | — | — | — |
+| REQ-ANIM | 15 | 14 | 1 | — | — | — |
+| REQ-TRACK | 18 | 16 | 2 | — | — | — |
+| REQ-INPUT | 7 | 7 | — | — | — | — |
+| REQ-MODEL | 10 | 9 | — | — | 1 | — |
+| REQ-OUTPUT | 11 | 10 | — | 1 | — | — |
+| REQ-UI | 14 | 14 | — | — | — | — |
+| REQ-RUNTIME | 6 | 6 | — | — | — | — |
+| REQ-NFR | 15 | 11 | — | 4 | — | — |
+| REQ-COMPAT | 8 | 6 | 1 | — | — | 1 |
+| **Total** | **132** | **110** | **14** | **6** | **1** | **1** |
 
-| Family | Total | Reference-derived | Proposed | Decision required | Evidence limited |
-|---|---|---|---|---|---|
-| REQ-AVATAR | 13 | 12 | 0 | 1 | 0 |
-| REQ-RENDER | 13 | 12 | 1 | 0 | 0 |
-| REQ-ANIM | 15 | 13 | 2 | 0 | 0 |
-| REQ-TRACK | 17 | 13 | 0 | 3 | 1 |
-| REQ-INPUT | 6 | 6 | 0 | 0 | 0 |
-| REQ-MODEL | 10 | 7 | 2 | 1 | 0 |
-| REQ-OUTPUT | 10 | 9 | 0 | 0 | 1 |
-| REQ-UI | 14 | 14 | 0 | 0 | 0 |
-| REQ-RUNTIME | 6 | 5 | 0 | 1 | 0 |
-| REQ-NFR | 14 | 5 | 6 | 2 | 1 |
-| REQ-COMPAT | 8 | 0 | 0 | 8 | 0 |
-| **Total** | **126** | **96** | **11** | **16** | **3** |
+- **Deferred verification** = acceptance depends on controlled reference measurements, external
+  protocol fixtures, or platform interoperability testing not yet performed (docs 12, 19).
+- **Deferred numerical thresholds** = DEC-09 benchmarking pending; no threshold invented.
+- **Superseded**: REQ-MODEL-008 (DEC-01 desktop scope; preserved, not deleted).
+- **Excluded**: REQ-COMPAT-008 (settings compatibility not required; recorded).
+- One approved requirement (REQ-UI-012) carries an open minor sub-question (Q-04).
+- New identifiers: REQ-AVATAR-014, REQ-RENDER-014, REQ-TRACK-018, REQ-OUTPUT-011,
+  REQ-INPUT-007, REQ-NFR-015 (provenance table in doc 17).
 
-Plus non-requirement registers: 19 defect dispositions (DEF-01..19), 9 evidence limitations
-(UL-01..09), 13 owner decisions (DEC-01..13).
-
-Many reference-derived requirements carry decision *flags* (e.g. REQ-RENDER-009 → DEC-06,
-REQ-TRACK-001 → DEC-04): their content is reference-verified, but their binding force or constants
-depend on the referenced DEC.
+Non-requirement registers: 19 defect dispositions (all reviewed, doc 11), 9 evidence
+limitations (all reassessed, doc 12), 13 owner decisions (all approved, docs 14/16),
+7 future candidates (FC-01..07, doc 18), 4 clarification questions (Q-01..04, doc 19).
 
 ## Approval status
 
-- **Owner-approved requirements: 0.** Every requirement is **Draft — pending owner review**.
-- Reference-derived classification asserts reference behavior only; no requirement is an approved
-  project obligation until the owner reviews and the applicable DEC entries resolve.
-- No proposed requirement has been represented as approved anywhere in this set.
+- **130 of 132 requirements carry an approved status** (110 binding; 14 with deferred
+  verification; 6 with deferred numerical thresholds). Approval extends only as far as the cited
+  owner decision supports; no reference-derived requirement was blanket-approved.
+- Five defect corrections are approved on specific decision bases (DEF-03/DEC-10, DEF-06/DEC-08,
+  DEF-10/DEC-13, DEF-14/DEC-04, DEF-17/DEC-13); the general DEC-02 permission was **not**
+  treated as blanket approval — three individual dispositions remain open questions (Q-01..03).
+- No requirement is blocked pending a decision: the four open questions (Q-01..Q-04) adjust
+  values/labels within approved requirements and carry recorded provisional defaults
+  (`19-baseline-readiness.md`).
 
-## Outstanding owner decisions
+## Outstanding owner items
 
-**13 open decisions** (DEC-01..DEC-13, requirements/14). Blocking hierarchy:
+- **Clarification questions**: Q-01 (DEF-11 default hotkey dispatch order), Q-02 (DEF-12
+  eye-open cap symmetry), Q-03 (DEF-07 Demo Speech label), Q-04 (server-settings persistence).
+- **Owner-acknowledged unspecified sub-items**: minimum OS versions, additional CPU architectures
+  (DEC-01) — pinned before platform implementation work.
+- Nothing else remains open at the decision level; DEC-01..13 are all approved and recorded.
 
-1. **DEC-02** (compatibility ambition) — umbrella for COMPAT dimensions.
-2. **DEC-06(2)** (baseline authorization) — gates every visual/perceptual acceptance criterion
-   (UL-07); without it, no visual compatibility claim can ever be accepted.
-3. **DEC-05** (frame-output interoperability) — defines the product's core deliverable contract.
-4. **DEC-04** (tracking interop + server posture), **DEC-01** (platform) — major scope levers.
-5. DEC-03, DEC-07, DEC-08, DEC-09, DEC-10, DEC-11, DEC-12, DEC-13 — refinements and policy.
+## Evidence limitations affecting subsequent phases (post-reassessment, doc 12)
 
-## Evidence limitations affecting subsequent phases
-
-- **UL-07** (nothing was ever executed): blocks all VIS/PERF acceptance criteria and any perceptual
-  compatibility claim until DEC-06(2) resolves.
-- **UL-02** (SpoutGL boolean semantics): blocks reference-matching frame-orientation claims;
-  resolved for angelsword-rs by defining an explicit orientation contract (REQ-OUTPUT-004).
-- **UL-05** (MediaPipe matrix layout): blocks physical head-pose axis semantics; resolvable via
-  upstream documentation or runtime comparison; blocks architecture-phase axis mapping.
-- **UL-04** (landmarker provenance), **UL-01** (frozen-helper opcodes), **UL-03/06/09**: do not
-  block requirements or near-term architecture (see requirements/12 table).
+- **UL-07/UL-08**: authorization obtained (DEC-06 controlled measurements); baselines **not yet
+  captured** — all VIS criteria and perceptual compatibility acceptance remain deferred.
+- **DEC-09 benchmarking**: not performed — no enforceable performance numbers exist.
+- **UL-05**: still blocks physical head-pose axis semantics (upstream docs or controlled
+  measurement); must not be fabricated.
+- **UL-02**: no longer blocks any compatibility claim (DEC-05); orientation contract obligation
+  remains.
+- **UL-04, UL-01**: relevant to technology evaluation only.
 
 ## Verification results for this deliverable
 
-- Identifier uniqueness: verified programmatically across all documents (see completion report).
-- Traceability: every reference-derived requirement cites a research document; precise equations/
-  constants retain primary anchors in 13-traceability-matrix.
-- Privacy scan and repository integrity check: performed at completion (reported separately;
-  reference distribution, `research/`, `audit/`, `reconciliation/`, `closure-audit/`,
-  `final-corrections/` untouched; only `requirements/` created; nothing committed).
-- Cross-document consistency: identifiers, decision cross-references, and defect/UL mappings
-  cross-checked; DEF-10 row updated to reference DEC-13.
+- Identifier uniqueness: 132 IDs checked; the 6 new IDs do not collide with any original.
+- Traceability: every requirement cites research evidence or its owner-decision provenance
+  (doc 13 matrix, extended).
+- Privacy scan and repository integrity: performed at completion (reported separately);
+  `research/`, `audit/`, `reconciliation/`, `closure-audit/`, `final-corrections/`, the
+  reference distribution, and licensing files untouched; only `requirements/` modified;
+  nothing committed.
+- Cross-document consistency: DEC-01..13 outcomes consistent across docs 01, 08, 09, 10, 11,
+  12, 14, 16, 17, 19; initial-release scope consistent (DEC-11); deferred candidates carry no
+  requirement identifiers.
 
-## Readiness for project-owner requirements review
+## Readiness for project-owner baseline review
 
-**Ready for review as a draft.** Recommended review order: 14 (decisions) → 01 (scope) →
-10 (compatibility) → 11/12 (defects/limitations) → subsystem docs. After DEC resolution, the next
-authorized phase may be: (a) requirements baseline freeze, then (b) technology evaluation — neither
-of which this assignment performed.
+**Ready for baseline freeze with explicitly documented deferred verification**, subject to owner
+confirmation — see `19-baseline-readiness.md` for the full assessment, the deferred verification
+obligations, and the four non-blocking clarification questions. Baseline freeze is an owner act;
+the next authorized phase after freeze is technology evaluation (not started).

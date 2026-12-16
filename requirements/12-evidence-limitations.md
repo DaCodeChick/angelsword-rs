@@ -2,34 +2,39 @@
 
 Source: `research/13-unresolved-findings.md` (post-reconciliation, items 1–10), the closure audit's
 `unresolved-assessment.md`, and `final-acceptance.md` "Remaining legitimate evidentiary limitations".
-Each item is classified by what it blocks. The completed research audit is **not** reopened; these
-are treated as genuine boundaries.
+The completed research audit is **not** reopened; these are treated as genuine boundaries. Phase 2B
+**reassesses each limitation's engineering relevance** in light of the approved owner decisions;
+no historical evidence record is erased or altered — relevance changes only.
 
-| UL | Item | Blocks requirements? | Blocks architecture? | Blocks compatibility claim? | Needs runtime verification? | Notes |
-|---|---|---|---|---|---|---|
-| UL-01 | Frozen-helper opcode-level equivalence (name/structure/content equivalence Verified; no faithful 3.12 disassembler) | No | Only if DEC-05 studies the helper as source | No | No (tooling limit, not runtime) | Content-level equivalence suffices for any behavioral reuse study |
-| UL-02 | SpoutGL `sendImage` boolean semantics → end-to-end frame orientation Partially-Unresolved | Partially — REQ-OUTPUT-004 drafted as "define and test" rather than "match reference" | Yes — output mechanism design must define orientation explicitly | Yes — reference-*matching* orientation cannot be claimed | Yes (or upstream docs / wheel source match) | Does not block choosing a new mechanism with self-consistent orientation |
-| UL-03 | Unshipped security audit tags `[H-1]…[L-4]` in reference comments | No | No | No | No | Provenance only; angelsword-rs defines its own security baseline (REQ-NFR-007/008) |
-| UL-04 | `face_landmarker.task` model variant/revision provenance | No — REQ-TRACK-005 states behavior, not model identity | Yes if reusing the exact reference model file (licensing + reproducibility questions) | Webcam-tracking parity at model level | No (external model corpus needed) | Any equivalent landmarker with the same 52-blendshape contract satisfies REQ-TRACK-005/007 |
-| UL-05 | MediaPipe 4×4 matrix row/column-major layout not attested → physical yaw/pitch/roll correspondence of the verified formulas unknown | Partially — REQ-TRACK-006 states arithmetic only | Yes — head-pose axis semantics must be pinned before mapping to rig axes | Yes — head-tracking parity claim | Yes (or upstream MediaPipe docs) | Alias tables (`FaceAngle*`) and ÷22/16/30 normalization are unaffected as *numeric* behavior |
-| UL-06 | ESC-named stray file origin | No | No | No | No | Packaging residue; excluded (DEF-01) |
-| UL-07 | **No dynamic/runtime behavior was ever observed** (standing caveat; also: procedural mouth shader visual completeness) | Shapes all acceptance criteria — every VIS/PERF criterion is deferred | No | Yes — **all** visual/perceptual compatibility claims blocked until a runtime baseline exists | Yes — everything perceptual | Largest single limitation. Closure requires owner authorization to execute the reference (currently prohibited) or an alternative baseline source |
-| UL-08 | Procedural mouth SDF recovered as source; rendered completeness unobserved | REQ-AVATAR-008 parameter contract stands; visual acceptance deferred | No | Yes — mouth visual parity claim | Yes | Subset of UL-07 in practice, tracked separately because the shader is a large behavioral surface |
-| UL-09 | Python-vs-PowerShell extraction path is machine-dependent | No | No | No | Only for reference-behavior study | Both paths source-verified; angelsword-rs defines one extractor behavior (REQ-MODEL-003) |
+Reassessment categories: **No longer blocking** (owner decision changed the compatibility
+requirement) · **Still blocking** (a specific claim remains blocked) · **Deferred to controlled
+runtime measurement** (DEC-06 authorization; not yet performed) · **Deferred to upstream
+documentation verification** · **Relevant to future technology evaluation** · **Nonblocking**.
 
-## Engineering implications summary
+| UL | Item | Phase 2B reassessment | Categories |
+|---|---|---|---|
+| UL-01 | Frozen-helper opcode-level equivalence (name/structure/content equivalence Verified; no faithful 3.12 disassembler) | Content-level equivalence suffices for any behavioral reuse study. Relevant only if technology evaluation studies the helper as a source; DEC-05 defers mechanism choice, and exact helper reproduction is not required. | Nonblocking; relevant to future technology evaluation |
+| UL-02 | SpoutGL `sendImage` boolean semantics → end-to-end frame orientation Partially-Unresolved | DEC-05: exact reproduction of incidental reference orientation transformations is **not** required; reference-matching orientation is no longer a compatibility claim. The define/document/verify obligation for a self-consistent orientation contract remains binding (REQ-OUTPUT-004, REQ-OUTPUT-011) and still requires a known-asymmetric-image test. | **No longer blocking** the compatibility claim; verification obligation retained |
+| UL-03 | Unshipped security audit tags `[H-1]…[L-4]` in reference comments | Provenance only; unchanged. | Nonblocking |
+| UL-04 | `face_landmarker.task` model variant/revision provenance | Landmarker selection and model licensing are technology-evaluation concerns (DEC-04 fixes the behavioral contract: 52-blendshape output etc.; DEC-10 requires dependency license compatibility evaluation). | Nonblocking for requirements; relevant to future technology evaluation |
+| UL-05 | MediaPipe 4×4 matrix row/column-major layout not attested → physical yaw/pitch/roll correspondence of the verified formulas unknown | **Still blocking** physical head-pose axis semantics (architecture-phase axis mapping). Must not be fabricated. Resolution paths: upstream MediaPipe documentation verification, or the DEC-06-authorized controlled runtime comparison. Numeric alias/normalization behavior (÷22/16/30, `FaceAngle*`) is unaffected. | Still blocking (axis semantics only); deferrable via upstream docs or controlled measurement |
+| UL-06 | ESC-named stray file origin | Packaging residue; excluded (DEF-01). Unchanged. | Nonblocking |
+| UL-07 | **No dynamic/runtime behavior was ever observed** (standing caveat; also procedural mouth shader visual completeness) | The *authorization* gate is resolved: DEC-06 authorizes controlled runtime reference measurements and visual comparisons under controlled conditions preserving the immutable reference distribution (not unrestricted execution). **No measurement has been performed**; no baseline exists; no visual acceptance result may be claimed. All VIS criteria and perceptual compatibility claims remain deferred until baselines are obtained and comparison criteria are agreed. | Deferred to controlled runtime measurement; still blocking all perceptual acceptance until then |
+| UL-08 | Procedural mouth SDF recovered as source; rendered completeness unobserved | Subset of UL-07; parameter contract binding (REQ-AVATAR-008), visual acceptance deferred to the same controlled measurement program. | Deferred to controlled runtime measurement |
+| UL-09 | Python-vs-PowerShell extraction path is machine-dependent | Both paths source-verified; angelsword-rs defines one extractor behavior (REQ-MODEL-003). Runtime relevance only for reference-behavior study. | Nonblocking |
 
-1. **Requirements definition is not blocked.** All functional contracts are statable; the affected
-   requirements (REQ-OUTPUT-004, REQ-TRACK-006, REQ-AVATAR-008 visual acceptance, all VIS/PERF
-   criteria) are drafted with explicit deferral markers rather than invented reference outputs.
-2. **Architecture is blocked in two places**: output-mechanism orientation contract (UL-02, resolved
-   by defining a new contract) and head-pose axis semantics (UL-05, resolvable via upstream
-   documentation of MediaPipe's matrix convention or runtime comparison).
-3. **Compatibility acceptance is blocked in every perceptual dimension** until UL-07 is addressed.
-   The decision register frames this as an authorization question inside DEC-06 (visual fidelity):
-   the owner may (a) authorize executing the reference to capture baselines, (b) accept
-   formula/contract-level compatibility without visual baselines, or (c) obtain reference imagery
-   by other authorized means.
-4. **No requirement in this specification asserts an observed reference output.** Where the corpus
-   provides no observed value, acceptance criteria reference only verified arithmetic, schema, or
-   protocol structure.
+## Engineering implications (Phase 2B)
+
+1. **Requirements approval is not blocked by any UL.** Approval statuses in doc 17 attach
+   deferral markers where acceptance depends on a UL; no requirement is left without status.
+2. **Architecture remains blocked in two places**, unchanged by decisions except resolution
+   paths: output-mechanism orientation contract (UL-02 — resolved by defining a new contract,
+   not by recovering the reference answer) and head-pose axis semantics (UL-05 — upstream docs
+   or authorized controlled measurement).
+3. **Perceptual acceptance is measurement-gated, not authorization-gated, anymore.** UL-07's
+   blocker was an authorization question inside DEC-06; that question is answered (controlled
+   measurements authorized). What remains is the work itself: capturing baselines, agreeing
+   comparison criteria, and only then setting visual acceptance thresholds. Inventing baseline
+   values or claiming visual results before measurement is prohibited.
+4. **No requirement in this specification asserts an observed reference output.** That property
+   is preserved after consolidation.

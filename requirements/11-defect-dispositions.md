@@ -1,50 +1,57 @@
 # 11 — Original Defects and Dispositions
 
-Source: `research/12-observed-defects.md` (19 recorded observations, corrections preserved in
+Source: `research/12-observed-defects.md` (19 recorded observations; corrections preserved in
 place; audit-confirmed 15 confirmed / 2 partial / 2 corrected — see
-`reconciliation/finding-dispositions.md`). Each item gets: original behavior, evidence class,
-user-visible consequence, compatibility implication of preserving it, whether changing it is a
-deliberate divergence, and whether the owner must decide.
+`reconciliation/finding-dispositions.md`). Original observations, evidence classes, and defect
+classifications are **preserved unchanged**; this document records the Phase 2B disposition of
+each defect against the approved owner decisions (`16-owner-approval-record.md`).
 
-**No fix is designed here.** "Fix proposed" means only that correction is recommended for a later
-phase. Defect identifiers DEF-01..DEF-19 correspond 1:1 to research/12 numbering.
+**No fix is designed here.** Defect identifiers DEF-01..DEF-19 correspond 1:1 to research/12
+numbering.
 
-Disposition vocabulary: **Preserve pattern** (adopt as requirement), **Diverge (recommended)**
-(correction proposed; deliberate behavioral divergence if adopted), **N/A** (internal artifact with
-no observable contract), **Owner decision** (cannot be dispositioned without DEC input).
+Disposition vocabulary (Phase 2B): **Retain** (reference behavior/pattern adopted as approved
+requirement), **Correct — approved** (correction authorized by an explicit decision; deliberate
+divergence), **Correction permitted** (improvement allowed but not obligation), **Deferred**
+(treatment decided in principle; concrete application awaits a later phase), **Inapplicable**
+(no applicable angelsword-rs context), **Pending clarification** (focused question Q-nn in
+`19-baseline-readiness.md`; drafted reference behavior stands provisionally), **N/A** (internal
+artifact with no observable contract).
 
-| DEF | Observation (abridged) | Evidence | User-visible consequence | Preserve needed for compatibility? | Divergence if changed? | Disposition / decision |
-|---|---|---|---|---|---|---|
-| DEF-01 | Stray 0-byte file named `0x1B` under `resources/` | [V] (origin Unresolved, UL-06) | None | No — packaging residue, no behavior | N/A | **N/A** — excluded; not an angelsword-rs artifact class |
-| DEF-02 | `.DS_Store` files in Windows distribution | [V] present; macOS packaging [I] | None | No | N/A | **N/A** — packaging hygiene; angelsword-rs packaging MUST NOT ship such residue (implicit good practice) |
-| DEF-03 | No third-party license texts / OSS notices despite 6+ bundled components | [V] (research/02) | Legal/compliance exposure for distributors | No | Yes (improvement) | **Diverge (recommended)**: include licenses/notices (REQ-NFR-011). Owner: **DEC-10** |
-| DEF-04 | Helper emits `warn`/`closed` stdout events that main ignores | [V] | Helper warnings invisible; only `error` surfaces | Only if DEC-05 replicates the helper verbatim — not required | Yes (improvement) | **Diverge (recommended)** if an output helper exists: handle or don't emit. Tied to DEC-05 |
-| DEF-05 | Drop-new-while-busy backpressure with ack-on-drop | [V] | Bounded fps under load; no wedging | It is the *policy*, not a defect | N/A | **Preserve pattern** → REQ-OUTPUT-007 |
-| DEF-06 | Output-resolution change alters capture aspect only; broadcast framing can differ from preview | [V] | Stream framed differently than on-screen preview for non-matching aspect | Observable reference behavior; compat only matters if matching reference framing is required (DEC-05/06) | Yes either way — both behaviors are defensible | **Owner decision — DEC-08** (intended feature vs defect to fix; e.g. letterbox/crop options) |
-| DEF-07 | "Demo Speech" label implies speech; behavior is silent mouth animation | [V] (corrected AUD-M3) | Confusing label; no audio exists | No | Yes (rename/clarify) | **Diverge (recommended)**: honest labeling. No decision needed unless owner wants the exact reference label |
-| DEF-08 | `config.mouthSensitivity` duplicated dead state | [V] | None | No — internal | N/A | **N/A** — internal cleanup; no observable contract |
-| DEF-09 | Vestigial empty parts-base string in model loader | [V] | None | No — internal | N/A | **N/A** — internal cleanup |
-| DEF-10 | Production build exposes 41 ungated debug/QA hooks (DevTools gated, API not) | [V] | Attack/cheat surface; inconsistent security posture | No | Yes (improvement) | **Owner decision — DEC-13 (required for REQ-NFR-008/REQ-MODEL-009)**: gate, remove, or retain (testability benefit vs exposure) |
-| DEF-11 | Custom-toggle hotkeys dispatch **before** built-in digit maps → manifest can shadow built-ins | [V] (corrected AUD-L7) | Bindings depend on manifest content; order surprise | Only under strict input-behavior compatibility (DEC-07/11) | Yes either way | **Owner decision (minor)**: preserve order for compatibility or redefine; recommend documenting whichever is chosen. No standalone DEC (fold into DEC-11) |
-| DEF-12 | Eye-open cap asymmetry: mapper caps 1.14, webcam mapping caps 1.18 | [V] | None benign in practice | Under numerical equivalence (DEC-07 option a): preserve both | Yes (harmonize = divergence) | **Decision required — DEC-07** (numerical vs functional equivalence determines treatment) |
-| DEF-13 | iFacial "private LAN only" enforcement source-derived, never runtime-tested | [S] (research/12 #13) | Security posture unverified in reference | Only if DEC-04 retains iFacial interop | N/A | Conditional on **DEC-04**; enforce explicitly if retained (REQ-TRACK-004) |
-| DEF-14 | Tracking server auto-approve defaults ON | [V] (main.cjs:644; `?? true` 241) | Peer apps connect without user approval by default | No | Yes (default-OFF is safer divergence) | **Owner decision — DEC-04** (security posture of retained servers) |
-| DEF-15 | Code comments reference an unshipped "Independent Pre-Release Security Audit" `[H-1]…[L-4]` | [V] tags present; audit absent (UL-03) | None | No | N/A | **N/A** — provenance limitation only; no angelsword-rs implication |
-| DEF-16 | Non-persistent host import path is session-only ("(Web session)!") | [V]; appears intentional | Imports vanish on restart in that host | Only if angelsword-rs has an equivalent host (DEC-01) | N/A until DEC-01 | **Decision required — DEC-01/REQ-MODEL-008** |
-| DEF-17 | Renderer startup failure logs to console only; no user-visible error | [V] | User sees dead window on boot failure | No | Yes (improvement) | **Diverge (recommended)** → REQ-UI-013 startup-failure visibility (Proposed) |
-| DEF-18 | Splash auto-dismiss clamped ≥250 ms (brief splash even on fast machines) | [V] | Cosmetic | No | Yes (cosmetic) | **N/A / minor** — cosmetic; per DEC-11 scope. No standalone decision |
-| DEF-19 | MediaPipe landmarker closed and fully recreated on every webcam stop/start | [V] | Re-init cost per session (seconds-class WASM/model init, unmeasured) | No | Yes (improvement: keep-alive or pool) | **Diverge (recommended)** as optimization; keep full-release guarantee (REQ-INPUT-006). No owner decision needed |
+| DEF | Observation (abridged) | Evidence | Disposition (Phase 2B) | Decision basis | Compatibility implication / affected requirements |
+|---|---|---|---|---|---|
+| DEF-01 | Stray 0-byte file named `0x1B` under `resources/` | [V] (origin Unresolved, UL-06) | **N/A** | — (packaging residue; unchanged) | None; not an angelsword-rs artifact class. |
+| DEF-02 | `.DS_Store` files in Windows distribution | [V] present; macOS packaging [I] | **N/A** | — (packaging hygiene; unchanged) | angelsword-rs packaging MUST NOT ship such residue (implicit good practice, reinforced by DEC-10 release obligations). |
+| DEF-03 | No third-party license texts / OSS notices despite 6+ bundled components | [V] (research/02) | **Correct — approved** | DEC-10 (preserve licenses/notices/attribution; MIT; dependency licensing evaluated before adoption) | Deliberate improvement divergence; REQ-NFR-011, REQ-NFR-014. |
+| DEF-04 | Helper emits `warn`/`closed` stdout events that main ignores | [V] | **Deferred** | DEC-05 (technologies deferred to evaluation) | Handling principle approved: any chosen output mechanism must handle or not emit such events; concrete application decided with the mechanism (technology evaluation). REQ-OUTPUT family. |
+| DEF-05 | Drop-new-while-busy backpressure with ack-on-drop | [V] | **Retain** | DEC-02/05 (sound pattern; mechanism constants SHOULD-level) | REQ-OUTPUT-007 binding. |
+| DEF-06 | Output-resolution change alters capture aspect only; broadcast framing can differ from preview | [V] | **Correct — approved** | DEC-08 (output-matching default; configurable fit/crop/letterbox; independent framing retained) | Intentional improvement divergence from the reference default; REQ-RENDER-010 amended, REQ-RENDER-014 new. |
+| DEF-07 | "Demo Speech" label implies speech; behavior is silent mouth animation | [V] (corrected AUD-M3) | **Pending clarification (Q-03)** | DEC-02 permits documented improvements but does not blanket-authorize this one | Label text is not a compatibility surface; either answer is compatible. REQ-ANIM-012 formulas unaffected. |
+| DEF-08 | `config.mouthSensitivity` duplicated dead state | [V] | **N/A** | — (internal; unchanged) | None. |
+| DEF-09 | Vestigial empty parts-base string in model loader | [V] | **N/A** | — (internal; unchanged) | None. |
+| DEF-10 | Production build exposes 41 ungated debug/QA hooks (DevTools gated, API not) | [V] | **Correct — approved** | DEC-13 (advanced QA interfaces excluded from production; dev/test builds carry QA controls) | Deliberate security divergence; REQ-NFR-008, REQ-NFR-010, REQ-RUNTIME-003, REQ-MODEL-009, new REQ-NFR-015. |
+| DEF-11 | Custom-toggle hotkeys dispatch **before** built-in digit maps → manifest can shadow built-ins | [V] (corrected AUD-L7) | **Pending clarification (Q-01)**; remappability itself **Correct — approved** (DEC-11) | DEC-02 default retains reference order provisionally; REQ-INPUT-007 makes the question user-mitigable | Affects only the default binding set of REQ-INPUT-004. |
+| DEF-12 | Eye-open cap asymmetry: mapper caps 1.14, webcam mapping caps 1.18 | [V] | **Pending clarification (Q-02)** | DEC-07 approves numerical fidelity generally but expressly leaves individual defect dispositions to review | Provisional default: preserve both values (numerical-fidelity default). REQ-TRACK-007, REQ-TRACK-013. |
+| DEF-13 | iFacial "private LAN only" enforcement source-derived, never runtime-tested | [S] (research/12 #13) | **Retain posture — approved with deferred verification** | DEC-04 (iFacialMocap retained; restricted-by-default network policy; protocol-specific source validation defined at architecture) | Restriction enforcement becomes an angelsword-rs obligation verified in implementation tests, not inherited uncertainty; REQ-TRACK-004, REQ-TRACK-018. |
+| DEF-14 | Tracking server auto-approve defaults ON | [V] (main.cjs:644; `?? true` 241) | **Correct — approved** | DEC-04 (explicit connection approval by default where supported; automatic approval by default is an intentional divergence) | Deliberate security divergence; REQ-TRACK-002 amended, REQ-TRACK-018 new, REQ-UI-008, REQ-COMPAT-003. |
+| DEF-15 | Code comments reference an unshipped "Independent Pre-Release Security Audit" `[H-1]…[L-4]` | [V] tags present; audit absent (UL-03) | **N/A** | — (provenance limitation only; unchanged) | None; angelsword-rs defines its own security baseline (REQ-NFR-007/008). |
+| DEF-16 | Non-persistent host import path is session-only ("(Web session)!") | [V]; appears intentional | **Inapplicable** | DEC-01 (desktop-only scope: macOS/Windows/Linux; no web-session host) | REQ-MODEL-008 superseded; single persistent import behavior (REQ-MODEL-005) is the sole obligation. |
+| DEF-17 | Renderer startup failure logs to console only; no user-visible error | [V] | **Correct — approved** | DEC-13 (production troubleshooting information obligation) — visibility of startup failure is within that obligation | Improvement divergence; REQ-UI-013, REQ-NFR-015. |
+| DEF-18 | Splash auto-dismiss clamped ≥250 ms (brief splash even on fast machines) | [V] | **N/A** | — (cosmetic; unchanged) | No compatibility surface; no decision needed. |
+| DEF-19 | MediaPipe landmarker closed and fully recreated on every webcam stop/start | [V] | **Correction permitted** (non-binding optimization) | DEC-09 context (re-init cost relevant to benchmarking); full-release guarantee remains binding | REQ-INPUT-006 guarantee unchanged; keep-alive/pooling is an implementation option, not an obligation. |
 
-## Summary
+## Summary (Phase 2B)
 
-- Preserve pattern: DEF-05 (→ REQ-OUTPUT-007).
-- Divergence recommended (no owner blocker): DEF-03*, DEF-04*, DEF-07, DEF-17, DEF-19 (*tied to
-  DEC-05/DEC-10 respectively).
-- N/A (internal or packaging): DEF-01, DEF-02, DEF-08, DEF-09, DEF-15, DEF-18.
-- **Owner decision required**: DEF-03/DEC-10 (licensing), DEF-06/DEC-08 (capture framing),
-  DEF-10/DEC-13 (debug surface), DEF-12/DEC-07 (numerical equivalence scope), DEF-13+DEF-14/DEC-04
-  (tracking server posture), DEF-16/DEC-01 (host-dependent persistence), DEF-11 (minor, folded
-  into DEC-11).
+- **Correct — approved**: DEF-03, DEF-06, DEF-10, DEF-14, DEF-17 (5). Each is a documented
+  intentional divergence; none is a blanket correction — each cites its specific decision.
+- **Retain** (incl. retained posture with deferred verification): DEF-05, DEF-13 (2).
+- **Correction permitted** (non-binding): DEF-19 (1).
+- **Deferred**: DEF-04 (1) — resolves with the DEC-05 technology choice.
+- **Pending clarification**: DEF-07 (Q-03), DEF-11 (Q-01), DEF-12 (Q-02) (3) — provisional
+  defaults recorded in `19-baseline-readiness.md`; no material scope or compatibility impact.
+- **Inapplicable**: DEF-16 (1) — superseded by DEC-01 scope.
+- **N/A**: DEF-01, DEF-02, DEF-08, DEF-09, DEF-15, DEF-18 (6).
 
-No defect is automatically promoted to a mandatory fix, and no defect is automatically preserved:
-each disposition above is a draft position for owner review.
+All 19 dispositions reviewed. The general permission to correct defects under DEC-02 was **not**
+treated as blanket approval: the five approved corrections each rest on a specific decision
+(DEC-10, DEC-08, DEC-13, DEC-04, DEC-13), and the three individually undecided dispositions
+remain open questions rather than assumed corrections.

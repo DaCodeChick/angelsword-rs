@@ -3,12 +3,13 @@
 Requirement families **REQ-TRACK** (tracking sources, mapping, audio analysis) and **REQ-INPUT**
 (user input: manual override, hotkeys, calibration controls).
 
-Whether external tracking-protocol interoperability (VBridger/VTS plugin protocol, VTS Mobile UDP,
-iFacialMocap UDP) is required at all is DEC-04; the formulas below define reference behavior for
-whatever subset the owner selects. Microphone viseme behavior is internal (no protocol), so its
-formulas are directly actionable.
+External tracking interoperability is settled by DEC-04: local webcam and microphone retained;
+**all three** external integrations supported (VBridger/VTS-plugin, VTube Studio Mobile,
+iFacialMocap); network accessibility configurable and restricted by default; explicit connection
+approval by default where supported (intentional divergence from the reference). Protocol-specific
+authorization and source-validation behavior is defined during architecture planning.
 
-All requirements: approval status **Draft — pending owner review**.
+All requirements: **approval status per `17-requirement-dispositions.md`**.
 
 ## Tracking sources
 
@@ -16,8 +17,8 @@ All requirements: approval status **Draft — pending owner review**.
 - **Statement**: The application MUST support five tracking sources selected by a persisted mode:
   VBridger (WebSocket), VTube Studio Mobile (UDP polling), iFacialMocap (UDP listen), Webcam
   (local inference), Microphone (lip-sync). Switching modes MUST stop the previously active source.
-- **Classification**: Reference-derived; the specific external peers are **Decision required**
-  (DEC-04). Webcam and microphone are local capabilities with no external-protocol dependency.
+- **Classification**: Reference-derived; **resolved (DEC-04)**: all five sources required, with
+  the DEC-04 network policy (REQ-TRACK-018) and explicit-approval defaults applied.
 - **Evidence**: research/07 opening (mode persistence `as_cutielab_tracking_mode`; `io()` ~8330).
 - **Dependencies**: REQ-UI-008.
 - **Acceptance**: Mode switch tears down the old source's devices/servers and binds the new one;
@@ -25,40 +26,44 @@ All requirements: approval status **Draft — pending owner review**.
 - **Verification**: STATE; WF.
 
 ### REQ-TRACK-002 — VBridger/VTS-protocol WebSocket server
-- **Statement**: If VBridger interoperability is required (DEC-04), the application MUST run a
-  loopback-bound WebSocket server speaking the VTube Studio plugin protocol with the reference's
-  bounds: port fallback chain [8001, 8002, 8003, 8010]; max 16 WS clients; 128 approved / 64
-  pending tokens; parameter batches ≤128; dangerous-key blocklist; float clamp ±1000; parameter
-  emission throttle ≥8 ms; auth required for `ParameterValueRequest` / `InputParameterListRequest` /
-  `FaceFoundRequest`; connection auto-approve behavior (reference default ON — security posture is
-  DEF-14/DEC-04).
-- **Classification**: Reference-derived; **Decision required** (retain, replace, or drop — DEC-04).
+- **Statement**: The application MUST run a loopback-bound WebSocket server speaking the VTube
+  Studio plugin protocol with the reference's bounds: port fallback chain [8001, 8002, 8003,
+  8010]; max 16 WS clients; 128 approved / 64 pending tokens; parameter batches ≤128;
+  dangerous-key blocklist; float clamp ±1000; parameter emission throttle ≥8 ms; auth required
+  for `ParameterValueRequest` / `InputParameterListRequest` / `FaceFoundRequest`. **Amended
+  (DEC-04)**: connection approval is **explicit by default** (reference default ON is an
+  intentional divergence, DEF-14 corrected); network bind scope is configurable per
+  REQ-TRACK-018 (restricted by default). Protocol-specific authorization and source-validation
+  behavior is defined during architecture planning.
+- **Classification**: Reference-derived with approved DEC-04 amendments.
 - **Evidence**: research/07 §1 (limits Verified in `vbridgerServer.cjs`); research/03 §1;
   research/11 §1 (auto-approve `main.cjs:644`, `?? true` 241; port chain 1540).
-- **Dependencies**: DEC-04.
+- **Dependencies**: REQ-TRACK-018.
 - **Acceptance**: Protocol conformance tests against the reference parameter set; bounds enforced
-  under adversarial input tests.
-- **Verification**: PROTO (future).
+  under adversarial input tests; new connections require explicit approval by default.
+- **Verification**: PROTO (impl-test phase).
 
 ### REQ-TRACK-003 — VTube Studio Mobile UDP polling
-- **Statement**: If required (DEC-04), the application MUST poll a user-configured iPhone IP on
-  UDP (default port 21412) and report packets-per-second, peer IP, and face state.
-- **Classification**: Reference-derived; **Decision required** (DEC-04).
+- **Statement**: The application MUST poll a user-configured iPhone IP on UDP (default port 21412)
+  and report packets-per-second, peer IP, and face state (required — DEC-04).
+- **Classification**: Reference-derived; required per DEC-04; network policy per REQ-TRACK-018.
 - **Evidence**: research/07 §2; persistence keys research/03 §4.
-- **Dependencies**: DEC-04.
+- **Dependencies**: REQ-TRACK-018.
 - **Acceptance**: Conformance against recorded VTS-Mobile packet format (fixture acquisition is a
-  future task; format not further documented in the corpus).
-- **Verification**: PROTO (future; fixture-limited).
+  deferred evidence task; format not further documented in the corpus).
+- **Verification**: PROTO (impl-test phase; fixture-limited).
 
 ### REQ-TRACK-004 — iFacialMocap UDP listener
-- **Statement**: If required (DEC-04), the application MUST listen on UDP :49983, cap packets at
-  32 KiB, and restrict peers to private LAN IPs unless locked to an allowed IP (status-visible).
-- **Classification**: Reference-derived; **Decision required** (DEC-04). LAN-only enforcement was
-  source-derived, never runtime-tested (research/12 #13).
+- **Statement**: The application MUST listen on UDP :49983, cap packets at 32 KiB, and restrict
+  peers to private LAN IPs unless locked to an allowed IP (status-visible) — required per DEC-04;
+  the restriction posture aligns with the DEC-04 restricted-by-default policy (DEF-13).
+- **Classification**: Reference-derived; required per DEC-04. LAN-only enforcement was
+  source-derived in the reference, never runtime-tested (research/12 #13); angelsword-rs's own
+  enforcement is verified by implementation tests rather than inherited uncertainty.
 - **Evidence**: research/07 §3; research/12 #13.
-- **Dependencies**: DEC-04.
+- **Dependencies**: REQ-TRACK-018.
 - **Acceptance**: Packet cap enforced; allowlist behavior testable with synthetic packets.
-- **Verification**: PROTO (future).
+- **Verification**: PROTO (impl-test phase).
 
 ### REQ-TRACK-005 — Webcam face tracking (MediaPipe class, technology-neutral)
 - **Statement**: The application MUST provide local webcam face tracking producing, per frame: 52
@@ -90,7 +95,8 @@ All requirements: approval status **Draft — pending owner review**.
   AUD-H1.
 - **Dependencies**: REQ-TRACK-005.
 - **Acceptance**: Arithmetic reproduced for synthetic matrices; physical-axis assignment deferred
-  until UL-05 resolves (runtime comparison or upstream documentation).
+  until UL-05 resolves (upstream documentation or authorized controlled measurement); axis
+  semantics must not be fabricated.
 - **Verification**: MAT (arithmetic only); axis semantics blocked (UL-05).
 
 ### REQ-TRACK-007 — Blendshape → virtual-parameter mapping (verified formulas)
@@ -221,6 +227,24 @@ All requirements: approval status **Draft — pending owner review**.
 - **Acceptance**: Defaults match; smoothing behavior monotonic.
 - **Verification**: MAT.
 
+### REQ-TRACK-018 — Network exposure policy (new — DEC-04)
+- **Statement**: All externally reachable tracking interfaces MUST be configurable and
+  **restricted by default** (loopback/private-scope default). Where the applicable protocol
+  supports connection approval, approval MUST be **explicit by default** — automatic approval by
+  default is prohibited (intentional divergence from the reference, DEF-14 corrected).
+  Connectionless protocols (UDP sources) are not assumed to possess connection-approval semantics
+  identical to connection-oriented protocols; per-protocol authorization and source-validation
+  behavior is defined during architecture planning within this policy.
+- **Classification**: Owner-decision derived (DEC-04); the restriction/approval defaults are not
+  reference-derived.
+- **Evidence**: `16-owner-approval-record.md` DEC-04; reference contrast: research/11 §1
+  (auto-approve default ON, main.cjs:644).
+- **Dependencies**: REQ-TRACK-002/003/004, REQ-RUNTIME-006, REQ-NFR-009.
+- **Acceptance**: Default configuration exposes no externally reachable listener beyond the
+  approved scope; a fresh WS client is not approved without explicit user action; user
+  reconfiguration is possible and persisted.
+- **Verification**: PROTO/STATE (impl-test phase).
+
 ## User input
 
 ### REQ-INPUT-001 — Manual override sliders
@@ -262,8 +286,9 @@ All requirements: approval status **Draft — pending owner review**.
   8:dizzy, 9:glasses, 0:magicAura, -:despair}`. All key handlers are ignored while focus is in
   text-input controls.
 - **Classification**: Reference-derived (order and maps Verified; the custom-map-before-built-in
-  shadowing consequence — defect 12 #11, DEF-11 — is owner-relevant). Maps are not user-remappable
-  in the reference; remappability is Proposed (DEC-12).
+  shadowing consequence — defect 12 #11, DEF-11 — remains a pending clarification question Q-01;
+  the reference order stands as the provisional default binding set). **Amended (DEC-11)**: all
+  maps become user-remappable per REQ-INPUT-007.
 - **Evidence**: research/07 §7 (8596–8623, 8583–8592; corrected AUD-L7/L10).
 - **Dependencies**: REQ-AVATAR-009, REQ-ANIM-005.
 - **Acceptance**: Dispatch-order test with conflicting bindings; input-focus suppression test.
@@ -287,3 +312,17 @@ All requirements: approval status **Draft — pending owner review**.
 - **Dependencies**: REQ-TRACK-005.
 - **Acceptance**: Device released on stop (OS-level indicator); restart succeeds.
 - **Verification**: WF (future runtime).
+
+### REQ-INPUT-007 — User-remappable hotkeys (new — DEC-11)
+- **Statement**: All user-facing hotkey bindings — the built-in digit map, R (reset FX),
+  walk/rotate keys, Space (jump where bound), and manifest custom-toggle hotkeys — MUST be
+  user-remappable, and the user's mapping MUST persist across restarts. Remapping MUST NOT break
+  text-input focus suppression (REQ-INPUT-004) or manifest custom-toggle semantics
+  (REQ-AVATAR-009). First stable release scope (DEC-11 item 7).
+- **Classification**: Owner-decision derived (DEC-11); not reference-derived (the reference's
+  maps are hardcoded).
+- **Evidence**: `16-owner-approval-record.md` DEC-11.
+- **Dependencies**: REQ-INPUT-004, REQ-AVATAR-009, REQ-UI-012.
+- **Acceptance**: Rebinding a built-in and a custom-toggle key takes effect live, survives
+  restart, and dispatch follows the documented order (REQ-INPUT-004 / Q-01 outcome).
+- **Verification**: STATE; WF.

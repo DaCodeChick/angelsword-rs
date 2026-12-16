@@ -3,10 +3,13 @@
 Requirement family **REQ-ANIM**. The reference has **no skeletal animation and no keyframed clips**;
 all motion is procedural (springs, per-layer vertex deformation, shader blending, keyframed angle
 rig). Verified equations and constants are preserved below as behavioral-compatibility anchors.
-Whether numerical equivalence is a hard requirement or a "functional equivalence" target is DEC-07
-(animation behavior compatibility); until decided, requirements state the reference mathematics.
+Compatibility degree is settled by DEC-07: **numerical fidelity with deliberate corrections** —
+the mathematics stated here is the approved default behavioral contract, verified by deterministic
+mathematical regression; documented corrections and explicitly approved improvements permitted;
+approximation for implementation convenience is not. Numerical tolerances and individually
+unresolved defect dispositions (DEF-12) remain subject to review.
 
-All requirements: approval status **Draft — pending owner review**.
+All requirements: **approval status per `17-requirement-dispositions.md`**.
 
 ## Spring dynamics (behavioral core)
 
@@ -41,9 +44,9 @@ All requirements: approval status **Draft — pending owner review**.
   verified examples: `ahogeX (148, 5.8, 2.4)`, `ahogeY (165, 6.4, 1.8)`, `pigtailL (86, 6.2, 2.1)`
   (bundle 3202), `pigtailR (84, 6.1, 2.1)` (3203), `pigtailY (104, 7, 1.6)`, `tie (112, 7.2, 1.6)`,
   `irisJigX (260, 14, 0.45)`.
-- **Classification**: Reference-derived; exact per-channel constant preservation is **Decision
-  required** in degree (DEC-07) — the full constant table must be transcribed from bundle
-  3189–3223 in the architecture phase.
+- **Classification**: Reference-derived; **resolved (DEC-07)**: exact per-channel constant
+  preservation is binding; the full constant table must be transcribed from bundle
+  3189–3223 in the implementation phase.
 - **Evidence**: research/06 §1 (count 35 verified; anchors 3189–3223).
 - **Dependencies**: REQ-ANIM-001.
 - **Acceptance**: Channel count = 35; each channel's (stiffness, damping, maxAbs) equals the
@@ -73,8 +76,9 @@ All requirements: approval status **Draft — pending owner review**.
   fires `triggerGust(1.05)` plus an ear twitch); an autonomous ear twitch fires every
   `4.8 + rand·5.8 s` (`earL.kick(6.5)`, `earR.kick(−5.8)`, ahoge kicks). Wind strength output feeds
   backdrop sway (REQ-RENDER-011) and per-layer deformation.
-- **Classification**: Reference-derived (scheduler constants at SHOULD level under DEC-07; the
-  wind-signal form is reference mathematics).
+- **Classification**: Reference-derived; under DEC-07 (numerical fidelity) the scheduler
+  constants and wind-signal form are preserved as verified reference mathematics; corrections
+  require documented review, not convenience.
 - **Evidence**: research/06 §2 (3237, 3242, 3244, 3265; gust button 8377).
 - **Dependencies**: REQ-ANIM-001/002.
 - **Acceptance**: Signal formula reproducible; gust/twitch events observable as velocity kicks with
@@ -158,8 +162,9 @@ All requirements: approval status **Draft — pending owner review**.
   despair shadow/lines, stars/hearts eyes, tears with aging, dizzy rings, steam, floating hearts,
   magic sparkles, plasma sparks, honey drops) and paired glow+hatch blush meshes with strength
   control 0..2.
-- **Classification**: Proposed at reference fidelity (visual-fidelity degree — DEC-06; individual
-  FX droppable in reduced scope, DEC-11).
+- **Classification**: Reference-derived; **resolved (DEC-06/DEC-11)**: the FX overlay set is in
+  first stable release scope (DEC-11 item 6 — original decorative effects); visual acceptance
+  deferred to controlled baselines.
 - **Evidence**: research/06 §7 (`en` 3063; blush blend ~4339; strength control).
 - **Dependencies**: REQ-RENDER-007.
 - **Acceptance**: Each enabled FX renders and ages per its envelope; blush strength observable.
@@ -218,8 +223,10 @@ All requirements: approval status **Draft — pending owner review**.
   RGB `[86,50,38]` at 3800/4109; eyebrow render-order offset `10+41.5` at 4571). angelsword-rs
   SHOULD derive such values from manifest/rig data rather than hardcode; retaining the hardcoded
   behavior for reference-model parity MUST be an explicit, documented decision.
-- **Classification**: Proposed (derivation) with reference-derived facts; **Decision required**
-  (DEC-03 affects whether imported third-party models need palette-independent behavior).
+- **Classification**: Proposed (derivation) with reference-derived facts; **resolved (DEC-03)**:
+  data-derived values are the SHOULD-level default so imported user packages render
+  palette-independently; retaining the hardcoded behavior for reference-model parity requires an
+  explicit documented decision.
 - **Evidence**: research/06 §7 (AUD-L16).
 - **Dependencies**: REQ-AVATAR-002.
 - **Acceptance**: Imported models with different palettes render without reference-model

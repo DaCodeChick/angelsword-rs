@@ -6,13 +6,14 @@ external compositing application (OBS via Spout2, "Straight Alpha"). The Spout2 
 stdin-framed Python helper, and the binary magic constants are **one implementation** of that
 purpose.
 
-Whether angelsword-rs must interoperate via Spout2 specifically is DEC-05. The protocol
-requirements below are drafted so that (a) DEC-05 = "Spout2-compatible" makes them directly
-binding, and (b) DEC-05 = "alternative mechanism" converts them into an output-contract
-specification for the chosen mechanism. Nothing in the corpus establishes that every reference
-transport detail must be retained or replaced — that is precisely the decision.
+Frame-output interoperability is settled by DEC-05: platform-appropriate broadcast interoperability
+on all supported desktop platforms; **Windows Spout2 compatibility retained**; suitable
+platform-specific capabilities on macOS and Linux (technologies deferred to evaluation); correct
+alpha semantics preserved; frame orientation explicitly defined, documented, and verified — exact
+reproduction of incidental reference orientation transformations is **not** required (UL-02 is
+not a blocking compatibility requirement).
 
-All requirements: approval status **Draft — pending owner review**.
+All requirements: **approval status per `17-requirement-dispositions.md`**.
 
 ## Output contract
 
@@ -56,17 +57,19 @@ All requirements: approval status **Draft — pending owner review**.
 
 ### REQ-OUTPUT-004 — Frame orientation contract
 - **Statement**: The vertical row orientation of emitted frames MUST be explicitly defined by
-  angelsword-rs and matched by its consumer guidance. **The reference cannot supply the correct
-  end-to-end answer**: GPU readback is bottom-up and the renderer hardcodes `invert=true`, but the
-  helper-side boolean's semantics are not statically recoverable (research/13 #8; UL-02). This
-  requirement is therefore **Evidence limited** with respect to reference parity, and normative for
-  angelsword-rs: define, test, and document orientation for the chosen output mechanism.
-- **Classification**: Evidence limited (reference parity) / Proposed (define-and-test obligation).
+  angelsword-rs and matched by its consumer guidance. **Resolved (DEC-05)**: exact reproduction of
+  incidental reference orientation transformations is not required; the reference cannot supply the
+  correct end-to-end answer anyway (GPU readback is bottom-up; the helper-side boolean's semantics
+  are not statically recoverable — research/13 #8; UL-02). The obligation is normative and binding
+  for every supported output mechanism: define, test, and document orientation for the chosen
+  mechanism; reference-matching orientation is not a compatibility claim.
+- **Classification**: Proposed (define-and-test obligation), approved under DEC-05. Reference
+  parity: intentionally not required.
 - **Evidence**: research/09 §2 (AUD-M6 correction); research/13 #8.
-- **Dependencies**: DEC-05, UL-02.
+- **Dependencies**: DEC-05 (settled); technology evaluation (mechanism choice).
 - **Acceptance**: A known asymmetric test image exits the output pipeline with the documented,
-  correct orientation.
-- **Verification**: VIS/I-O (deferred; blocked on mechanism choice).
+  correct orientation, per platform/mechanism.
+- **Verification**: VIS/I-O (impl-test phase; per mechanism).
 
 ### REQ-OUTPUT-005 — Audio exclusion
 - **Statement**: Frame output carries video+alpha only; no audio is multiplexed into frames
@@ -84,12 +87,13 @@ All requirements: approval status **Draft — pending owner review**.
 - **Statement**: Output MUST be rate-capped near the target frame rate (reference: `targetFps=60`
   with minimum inter-send interval `(1000/max(15, targetFps))·0.92 ≈ 15.3 ms`). End-to-end
   achievable frame rate under load is unmeasured (UL-07); no reference fps guarantee exists.
-- **Classification**: Reference-derived (cap structure); **Decision required** for any numeric
-  latency/fps target (DEC-09).
+- **Classification**: Reference-derived (cap structure); **DEC-09 resolved**: nominal 60 FPS
+  output target recorded as **provisional** (not an unconditional guarantee across hardware,
+  resolutions, or avatar complexities); enforceable pacing/latency budgets from benchmarking.
 - **Evidence**: research/09 §5 (6442, 6558); research/13 #10 (dynamic claims unmeasured).
-- **Dependencies**: DEC-09.
+- **Dependencies**: DEC-09 (settled; benchmarking pending).
 - **Acceptance**: Measured inter-frame interval ≥ cap; effective fps reported (reference emits
-  ~1 Hz stats).
+  ~1 Hz stats); benchmark results establish enforceable targets.
 - **Verification**: PERF (future measurement).
 
 ### REQ-OUTPUT-007 — Backpressure: drop-new-while-busy with ack-on-drop
@@ -137,12 +141,13 @@ All requirements: approval status **Draft — pending owner review**.
   mechanism (reference: OBS "Add Spout2 Capture → `<sender name>` → Composite Mode: Default
   (Straight Alpha)") plus a low-quality-GPU hint heuristic (reference matches integrated-GPU name
   patterns to advise CPU-share mode).
-- **Classification**: Reference-derived (guidance content); exact wording is free.
+- **Classification**: Reference-derived (guidance content); exact wording is free; guidance is
+  platform-appropriate per DEC-05 (Spout2 guidance applies to the Windows mechanism).
 - **Evidence**: research/10 §2 (Spout panel instructions; GPU heuristic 8300–8345); research/09 §3
   (CPU-share fallback behavior).
-- **Dependencies**: DEC-05, REQ-UI-010.
-- **Acceptance**: Guidance text present and consistent with implemented alpha semantics
-  (REQ-OUTPUT-003).
+- **Dependencies**: REQ-UI-010, REQ-OUTPUT-011.
+- **Acceptance**: Guidance text present per platform/mechanism and consistent with implemented
+  alpha semantics (REQ-OUTPUT-003).
 - **Verification**: INS; WF.
 
 ## Transport mechanism record (reference only — not an obligation)
@@ -162,4 +167,21 @@ options against it; **no requirement obliges its reproduction**):
   `^[A-Za-z0-9 _.-]{1,64}$`; default sender name `AS_Adventurer_CutieLab`; error messages emit only
   exception type names (non-leaky) (research/09 §3–4).
 - Frozen-exe vs script equivalence: Verified at name/structure/content level; opcode-level identity
-  Unresolved (UL-01) — relevant only if DEC-05 chooses to study the helper as a source.
+  Unresolved (UL-01) — relevant only if technology evaluation chooses to study the helper as a source.
+
+### REQ-OUTPUT-011 — Platform-appropriate broadcast output (new — DEC-05)
+- **Statement**: The application MUST provide transparent avatar frame output to OBS and
+  compatible compositing applications on **all supported desktop platforms** (DEC-01 set):
+  **Windows Spout2 compatibility is retained**; suitable platform-specific output capabilities
+  MUST be provided on macOS and Linux (specific technologies deferred to technology evaluation).
+  Correct alpha semantics (REQ-OUTPUT-003) and explicitly defined, documented, verified frame
+  orientation (REQ-OUTPUT-004) apply to every platform mechanism. First stable release scope per
+  DEC-11 (Apple Silicon macOS; Windows/Linux follow per DEC-01).
+- **Classification**: Owner-decision derived (DEC-05) with reference-derived Windows Spout2 anchor
+  (research/09).
+- **Evidence**: `16-owner-approval-record.md` DEC-05; research/09 §4/§7 (Spout2 consumer workflow).
+- **Dependencies**: REQ-OUTPUT-001..010, DEC-01 (settled), technology evaluation (deferred).
+- **Acceptance**: Per platform: a compositing application (OBS or documented compatible app)
+  consumes the output with correct alpha and orientation per the platform's documented contract;
+  Windows path is Spout2-capture compatible.
+- **Verification**: Platform-specific interoperability tests (deferred).

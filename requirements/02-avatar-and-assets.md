@@ -5,8 +5,9 @@ part textures) are externally observable and stated as format obligations. Inter
 (subdivided plane meshes, shader uniform layouts, class structure) is mechanism context only and
 constrains nothing unless a visual outcome depends on it (see requirements/03).
 
-All requirements: classification and evidence as marked; approval status **Draft — pending owner
-review** unless stated.
+All requirements: classification and evidence as marked; **approval status per
+`17-requirement-dispositions.md`** (owner decisions DEC-01..13 recorded in
+`16-owner-approval-record.md`).
 
 ## Representation and format
 
@@ -60,9 +61,10 @@ review** unless stated.
   special behavior (head-coupled deformation, eye-rig attachment, FX parenting). The verified set
   includes the 48-name vocabulary and the eye-specific ids (`eye_sclera_left/right`,
   `iris_left/right`, `catchlight_left/right`, `cheek_blush`).
-- **Classification**: Reference-derived (vocabulary); **Decision required** on whether angelsword-rs
-  inherits the exact vocabulary or a redefined one (affects third-party model compatibility —
-  DEC-03).
+- **Classification**: Reference-derived (vocabulary). **Resolved (DEC-03)**: the exact semantic
+  vocabulary is inherited as part of the preserved layer semantics (format contract); a
+  redefined vocabulary would break reference-format compatibility and is not permitted for
+  established ids.
 - **Evidence**: research/04 §1.1 (`Bn` set, bundle 4446; eye ids 4636, 4708); consumers research/06
   §5.
 - **Dependencies**: REQ-ANIM-006 (per-layer coupling).
@@ -151,8 +153,8 @@ review** unless stated.
 - **Statement**: Model resources (decoded textures, session file handles/object URLs, SFX caches)
   MUST be released on model switch, model removal, and application shutdown; no unbounded growth
   across repeated load/unload cycles is acceptable.
-- **Classification**: Reference-derived (behavior pattern), quantified thresholds **Decision
-  required** (DEC-09 performance targets).
+- **Classification**: Reference-derived (behavior pattern), quantified thresholds **deferred to
+  DEC-09 benchmarking** (provisional-target decision; no ceiling invented).
 - **Evidence**: research/11 §2 (disposal, blob revocation `Ei()` 7893, `beforeunload` 8633–8634,
   SFX `clearCache()` 6688).
 - **Dependencies**: REQ-NFR-006.
@@ -163,6 +165,22 @@ review** unless stated.
 ### REQ-AVATAR-013 — Existing avatar asset compatibility
 - **Statement**: See REQ-COMPAT-001/002 (requirements/10). The built-in reference avatar package
   (manifest + 39 part PNGs, 1:1 verified) is the canonical asset-compatibility fixture.
-- **Classification**: Decision required (degree — DEC-03).
+- **Classification**: Reference-derived; **resolved (DEC-03)**: backward-compatible extended
+  format — reference-format packages load directly without mandatory conversion; visual-equivalence
+  acceptance deferred to controlled baselines (UL-07).
 - **Evidence**: research/04 §6, research/01 §4.
-- **Verification**: STATIC-ASSET; VIS.
+- **Verification**: STATIC-ASSET; VIS (deferred).
+
+### REQ-AVATAR-014 — Documented format extensions (new — DEC-03)
+- **Statement**: angelsword-rs MAY extend the avatar package format (manifest keys, rig fields,
+  sidecar files). Every extension MUST be documented, and no extension MAY compromise the loading
+  or behavior of existing reference-format packages (REQ-COMPAT-001/002). Compatibility of
+  extended packages with the original reference application is not required. Extension versioning
+  and schema mechanics are deferred to architecture design.
+- **Classification**: Owner-decision derived (DEC-03); not reference-derived.
+- **Evidence**: `16-owner-approval-record.md` DEC-03.
+- **Dependencies**: REQ-AVATAR-001..010, REQ-COMPAT-001/002.
+- **Acceptance**: A reference-format package loads and behaves identically with extensions
+  defined but unused; each documented extension is covered by its own parse/behavior test; an
+  extension cannot alter reference-format semantics.
+- **Verification**: STATIC-ASSET; I/O.
