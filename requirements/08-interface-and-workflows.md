@@ -1,0 +1,172 @@
+# 08 — Interface and Workflows
+
+Requirement family **REQ-UI**. These are functional workflow requirements: what the user can
+accomplish and observe. Exact visual reproduction of the reference interface (layout, styling,
+drawer placement, emoji usage) is **not** required by any requirement here; UI-fidelity expectations
+are DEC-06/DEC-11. Workflow coverage mirrors research/10.
+
+All requirements: approval status **Draft — pending owner review**.
+
+## Workflows
+
+### REQ-UI-001 — Startup workflow
+- **Statement**: On launch the application MUST: load the persisted (or default) model with visible
+  progress indication; restore persisted tracking mode and start its server/device per that mode;
+  fetch and display status of output and tracking subsystems; and support bootstrapping overrides
+  (model id, camera preset, force-on toggles, splash suppression) via launch configuration
+  (reference: URL query params fed from environment variables).
+- **Classification**: Reference-derived (workflow); the query/env mechanism is one implementation —
+  the obligation is documented non-UI bootstrapping.
+- **Evidence**: research/10 §5 (query/env; main.cjs:957–962); research/11 §4 (startup sequence);
+  splash timing 7868–7876 (`max(250, 1650−elapsed)`).
+- **Dependencies**: REQ-AVATAR-011, REQ-TRACK-001, REQ-OUTPUT-009.
+- **Acceptance**: Each override takes effect at boot; persisted state restores; startup failure is
+  reported (contrast DEF-17: reference only console.errors — proposed improvement).
+- **Verification**: WF.
+
+### REQ-UI-002 — Primary broadcast workflow
+- **Statement**: The primary workflow MUST support: select tracking source → avatar reacts live →
+  enable frame output → configure output identity/resolution → external compositing app consumes
+  the stream per documented guidance.
+- **Classification**: Reference-derived.
+- **Evidence**: research/10 §3.1.
+- **Dependencies**: REQ-TRACK-001, REQ-OUTPUT-001..010.
+- **Acceptance**: End-to-end workflow demonstrable (deferred to runtime phase).
+- **Verification**: WF (future).
+
+### REQ-UI-003 — Model import workflow
+- **Statement**: The user MUST be able to import a model package, see validation outcomes, have the
+  imported model auto-selected, hear its SFX preload, and have the selection persisted across
+  restarts; imported models are distinguishable from built-ins and removable (REQ-MODEL-007).
+- **Classification**: Reference-derived.
+- **Evidence**: research/10 §3.2; research/04 §5.
+- **Dependencies**: REQ-MODEL-001..007.
+- **Acceptance**: Workflow completion observable end-to-end; failure paths per REQ-MODEL-010.
+- **Verification**: WF (future).
+
+### REQ-UI-004 — Avatar selection
+- **Statement**: The user MUST be able to switch between built-in and imported models at runtime;
+  switching reloads resources per REQ-AVATAR-011/012 and persists the active model.
+- **Classification**: Reference-derived.
+- **Evidence**: research/10 §2 (model selects 7654–7666); persistence `as_cutielab_active_model`
+  (research/03 §4).
+- **Dependencies**: REQ-AVATAR-011.
+- **Acceptance**: Switch completes with stale-load protection; persistence verified across restart.
+- **Verification**: WF; STATE.
+
+## Control surface (functional groups)
+
+### REQ-UI-005 — Camera controls
+- **Statement**: The interface MUST expose: the four camera presets; zoom; exploded-view orbit
+  controls; and cursor-gaze camera toggle semantics (REQ-RENDER-008/009).
+- **Classification**: Reference-derived.
+- **Evidence**: research/10 §2 (camera group; `hi(preset)`).
+- **Dependencies**: REQ-RENDER-008/009.
+- **Acceptance**: Each control produces its documented camera-state change.
+- **Verification**: WF; STATE.
+
+### REQ-UI-006 — Expression, toggle, and physics controls
+- **Statement**: The interface MUST expose: expression preset chips; the 16 basic toggles (with
+  per-model hiding and hotkey labels); manifest custom toggles (with styles, exclusive-group
+  indicators, hotkey labels); Reset FX; a wind toggle; a breathing toggle (persisted); and a
+  manual gust + ear-twitch trigger button.
+- **Classification**: Reference-derived.
+- **Evidence**: research/10 §2 (expressions/toggles/physics groups; gust handler 8377).
+- **Dependencies**: REQ-ANIM-004/009, REQ-AVATAR-009, REQ-INPUT-004.
+- **Acceptance**: Every control actuates its subsystem; envelopes observable; hotkey labels match
+  bindings.
+- **Verification**: WF.
+
+### REQ-UI-007 — Manual posing workflow
+- **Statement**: The interface MUST support tracker-free posing: 16 manual sliders with auto-enable
+  semantics, viseme buttons with toggle semantics, Demo Speech toggle (REQ-ANIM-012), and Clear
+  manual (REQ-INPUT-001/002).
+- **Classification**: Reference-derived.
+- **Evidence**: research/10 §2–3.3 (manual drawer 8230–8340).
+- **Dependencies**: REQ-INPUT-001/002, REQ-ANIM-012.
+- **Acceptance**: A full manual pose is reproducible; clear restores defaults.
+- **Verification**: WF.
+
+### REQ-UI-008 — Tracking configuration workflow
+- **Statement**: The interface MUST expose a tracking-mode selector and per-mode panels:
+  VBridger (port, apply, auto-approve, status), VTS Mobile (IP/port, connect/disconnect), iFacial
+  (port, allowed IP, start/stop), webcam (device, show-video, start/stop), mic (device, gain,
+  start/stop, level). Status surfaces must show per-source connection state (e.g. plugin name,
+  packet rate, port; peer IP; face state). Panels for sources excluded by DEC-04 need not exist.
+- **Classification**: Reference-derived; scope of panels is **Decision required** (DEC-04).
+- **Evidence**: research/10 §2 (tracking panel; `so()` 8258–8260); research/07 §1–3.
+- **Dependencies**: REQ-TRACK-001..004.
+- **Acceptance**: Each enabled source's panel configures, connects, and reports status.
+- **Verification**: WF (future, per DEC-04 scope).
+
+### REQ-UI-009 — Sensitivity and calibration controls
+- **Statement**: The interface MUST expose persisted controls: head sensitivity (0.2–1.8), mouth
+  open (0–1.8), mouth position/tilt (0–1.8), frown/smile bias (−1..1), brow furrow (0.2–2.5),
+  blush (0..2), viseme snap (0..1); invert checkboxes (gaze X, pitch, roll); link-eyes and mirror
+  toggles; head/brow tracking master checkboxes; Set-center and Reset-calibration buttons; mic gain
+  (0.4–2.5).
+- **Classification**: Reference-derived (ranges are reference-enforced).
+- **Evidence**: research/10 §2 (slider group 8000–8090); research/03 §4 (persistence keys/ranges);
+  research/07 §6.
+- **Dependencies**: REQ-TRACK-012..016.
+- **Acceptance**: Range clamps enforced; values persist; effects observable per REQ-TRACK formulas.
+- **Verification**: WF; MAT.
+
+### REQ-UI-010 — Output configuration workflow
+- **Statement**: The interface MUST expose: output enable/disable; compatibility/CPU-share toggle
+  (if DEC-05 retains an analog); stream/sender name with apply; resolution selection; include-scene
+  checkbox; status text with consumer guidance (REQ-OUTPUT-010); and badge/status indicators for
+  output and tracking subsystems.
+- **Classification**: Reference-derived; specific controls conditional on DEC-05.
+- **Evidence**: research/10 §2 (Spout panel); research/05 §5 (compat mode 8476–8484).
+- **Dependencies**: REQ-OUTPUT-002/009/010.
+- **Acceptance**: Configuration changes take effect live and persist where the reference persists
+  (compat flag persists in renderer storage).
+- **Verification**: WF.
+
+### REQ-UI-011 — Status and diagnostics surface
+- **Statement**: The application MUST provide a live status surface including: a live tracking-HUD
+  (reference refresh ≈95 ms: HeadX/Y/Z, Gaze, EyeL/R, MouthOpen, Form-Fun, MouthX, Brows, Viseme);
+  subsystem status chips (scene mode, tracking, output, mic level); and a machine-readable state
+  export covering model, camera, tracking frame, and subsystem status (reference analog: `getStats`).
+- **Classification**: Reference-derived (HUD fields and cadence SHOULD-level); the machine-readable
+  state export is also a testability requirement (REQ-NFR-010).
+- **Evidence**: research/10 §1/§4 (HUD 8940–8958/9017–9023; `getStats` 8921–8944); research/03 §3
+  (95 ms cadence 9016).
+- **Dependencies**: REQ-NFR-010.
+- **Acceptance**: HUD fields update with live tracking; exported state matches internal state.
+- **Verification**: STATE; WF.
+
+### REQ-UI-012 — Settings persistence
+- **Statement**: All user-tunable settings enumerated in REQ-UI-008/009/010 (plus volume/mute,
+  breathing, invert flags, active model, tracking mode, device ids, output compat) MUST persist
+  across restarts. Server-side settings (tracking ports, output name) are session-scoped in the
+  reference; whether they persist is **Decision required** (minor; fold into DEC-02).
+- **Classification**: Reference-derived; the session-vs-persistent split is **Decision required**.
+- **Evidence**: research/03 §4 (localStorage keys; "no settings file for the main process"; tracking/
+  spout settings in-memory).
+- **Dependencies**: —
+- **Acceptance**: Restart restores persisted values; per DEC outcome, server settings behave as
+  documented.
+- **Verification**: WF.
+
+### REQ-UI-013 — Error handling and user feedback
+- **Statement**: User-visible failures (manifest load, media permission denial, device errors,
+  output/helper errors, import errors) MUST be surfaced in the interface with actionable text;
+  permissions denial MUST NOT crash the application. Startup failure MUST be visible to the user
+  (proposed improvement over reference behavior, DEF-17).
+- **Classification**: Reference-derived (per-subsystem error surfacing) + Proposed (startup-failure
+  visibility; reference only logs — research/11 §5, research/12 #17).
+- **Evidence**: research/11 §5 (failure modes); research/12 #17.
+- **Dependencies**: REQ-MODEL-010, REQ-OUTPUT-009, REQ-TRACK-005/008.
+- **Acceptance**: Each injected failure produces the documented user-visible message.
+- **Verification**: WF (future).
+
+### REQ-UI-014 — Audio output controls
+- **Statement**: The interface MUST expose master volume (0–100%) and mute, with state feedback;
+  mute semantics per REQ-ANIM-014.
+- **Classification**: Reference-derived.
+- **Evidence**: research/10 §2 (volume slider `V`, mute `Ne`, thresholds 7689).
+- **Dependencies**: REQ-ANIM-014.
+- **Acceptance**: Volume/mute affect SFX output and persist.
+- **Verification**: WF.
