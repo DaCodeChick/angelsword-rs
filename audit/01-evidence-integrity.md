@@ -1,6 +1,6 @@
 # 01 — Evidence Integrity and Independent Distribution Inventory
 
-Reference root: `/Users/schala/Downloads/AS_Adventurer_CutieLab_v1.0.0_Windows_x64` (immutable).
+Reference root: `~/Downloads/AS_Adventurer_CutieLab_v1.0.0_Windows_x64` (immutable).
 All line references to `index.beauty.js` are to the committed `work/beautified/index.beauty.js`.
 
 ## 1. Independent distribution inventory
