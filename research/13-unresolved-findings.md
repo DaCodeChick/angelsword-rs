@@ -1,0 +1,13 @@
+# 13 — Unresolved Findings
+
+Items that could not be settled with the available evidence (static analysis only; no execution of untrusted binaries, per task constraints).
+
+1. **`spout_sender.exe` bytecode vs `scripts/spout_sender.py`** — *Unresolved.* The PyInstaller PYZ contains module `spout_sender` (Verified via TOC string table), and the protocol matches the .py script exactly (doc 09), but Python 3.12 frozen bytecode was not decompiled (marshal-version incompatibility with host Python 3.15; static PYZ parse abandoned). Equivalence is **Inferred** from protocol/constant identity, not proven byte-level.
+   *Next step (would require execution or a 3.12-compatible marshal loader):* disassemble the PYZ entry with a 3.12-capable toolchain.
+2. **Bundled `@mediapipe/tasks-vision` exact version** — *Unresolved.* `package.json` declares `^1.3.0`; no version string was located in `mediapipe-lazy-DZH30SZJ.js` or the WASM assets during the bundle read. The lazy chunk was skimmed, not exhaustively scanned for embedded metadata.
+3. **Stray 0-byte file under `resources/`** — *Unresolved.* Content is empty; name resembles control characters. Likely a packaging artifact; no evidence ties it to runtime behavior.
+4. ~~Unreferenced 40th part PNG~~ — **Resolved and closed**: set-difference shows `parts/` (39 files) exactly matches manifest layers (39); the earlier count was a research-note error. See doc 12 #14 (corrected).
+5. **Security audit tags `[H-1]…[L-4]`** — *Unresolved.* The referenced "Independent Pre-Release Security Audit" is not in the distribution; whether all tagged findings were remediated cannot be verified from shipped artifacts alone.
+6. **MediaPipe model provenance** — *Unresolved.* `face_landmarker.task` has no embedded version/checksum documentation in the distribution; assumed Google's standard FaceLandmarker (blendshapes+matrix output usage is consistent), but the exact model variant/revision is not attested.
+7. **PowerShell ZIP-extraction fallback reachability** — *Partially resolved.* The fallback exists (main.cjs:1228+) and is triggered only when `resolveAnyTrustedPython()` finds no trusted Python; whether typical user machines take the Python or PowerShell path was not determinable statically (depends on `resolveAnyTrustedPython` search order and machine state).
+9. **Runtime behavior claims marked Source-derived** — All findings in this set derive from static reading of shipped code/assets. No claim herein was validated by running the application (explicitly out of scope for untrusted binaries). Items most sensitive to this: spring constants' felt behavior, actual Spout frame rate under load, MediaPipe FPS on target hardware, GPU/CPU delegate selection in practice.

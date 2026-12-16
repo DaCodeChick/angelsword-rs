@@ -1,0 +1,485 @@
+{
+ "headerSize": [
+  4,
+  21116,
+  21112,
+  21107
+ ],
+ "count": 79,
+ "files": [
+  {
+   "path": "/dist/assets_bundle/index-DvIjVhCJ.js",
+   "size": 305562,
+   "offset": 27968551,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets_bundle/index-DZL-Vjsc.css",
+   "size": 13860,
+   "offset": 27954691,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets_bundle/mediapipe-lazy-DZH30SZJ.js",
+   "size": 144857,
+   "offset": 28274113,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets_bundle/three-vendor-Nwh9m0gS.js",
+   "size": 467083,
+   "offset": 28418970,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/branding/angels_sword_studios_logo.png",
+   "size": 68542,
+   "offset": 138988,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/branding/app_icon.png",
+   "size": 23715,
+   "offset": 207530,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/branding/as_emblem.png",
+   "size": 26869,
+   "offset": 231245,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/mediapipe/face_landmarker.task",
+   "size": 3758596,
+   "offset": 258114,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/mediapipe/wasm/vision_wasm_internal.js",
+   "size": 336957,
+   "offset": 4016710,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/mediapipe/wasm/vision_wasm_internal.wasm",
+   "size": 14936533,
+   "offset": 4353667,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/manifest.json",
+   "size": 13823,
+   "offset": 19290200,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/arm_left_sword.png",
+   "size": 60259,
+   "offset": 19334630,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/arm_left.png",
+   "size": 30607,
+   "offset": 19304023,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/arm_right_potion.png",
+   "size": 39985,
+   "offset": 19432340,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/arm_right.png",
+   "size": 37451,
+   "offset": 19394889,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/back_hair.png",
+   "size": 552981,
+   "offset": 19472325,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/capelet_back.png",
+   "size": 16859,
+   "offset": 20115616,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/capelet.png",
+   "size": 90310,
+   "offset": 20025306,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/catchlight_left.png",
+   "size": 11901,
+   "offset": 20132475,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/catchlight_right.png",
+   "size": 12052,
+   "offset": 20144376,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/cheek_blush.png",
+   "size": 6925,
+   "offset": 20156428,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/eye_sclera_left.png",
+   "size": 19669,
+   "offset": 20163353,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/eye_sclera_right.png",
+   "size": 20666,
+   "offset": 20183022,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/eyebrow_left.png",
+   "size": 22492,
+   "offset": 20203688,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/eyebrow_right.png",
+   "size": 22623,
+   "offset": 20226180,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/eyelashes_closed_left.png",
+   "size": 21499,
+   "offset": 20248803,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/eyelashes_closed_right.png",
+   "size": 21568,
+   "offset": 20270302,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/eyelashes_happy_left.png",
+   "size": 27070,
+   "offset": 20291870,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/eyelashes_happy_right.png",
+   "size": 26804,
+   "offset": 20318940,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/eyelashes_open_left.png",
+   "size": 58560,
+   "offset": 20345744,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/eyelashes_open_right.png",
+   "size": 59059,
+   "offset": 20404304,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/face_base.png",
+   "size": 143786,
+   "offset": 20463363,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/fairy_wings_left.png",
+   "size": 246677,
+   "offset": 20607149,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/fairy_wings_right.png",
+   "size": 276199,
+   "offset": 20853826,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/front_bangs.png",
+   "size": 300782,
+   "offset": 21130025,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/glasses_frame.png",
+   "size": 68234,
+   "offset": 21430807,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/glasses_lens_glint.png",
+   "size": 3397,
+   "offset": 21499041,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/hat_beret.png",
+   "size": 147170,
+   "offset": 21502438,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/iris_left.png",
+   "size": 33409,
+   "offset": 21649608,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/iris_right.png",
+   "size": 33681,
+   "offset": 21683017,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/leg_left.png",
+   "size": 36710,
+   "offset": 21716698,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/leg_right.png",
+   "size": 36396,
+   "offset": 21753408,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/neck.png",
+   "size": 5320,
+   "offset": 21789804,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/nose_dot.png",
+   "size": 422,
+   "offset": 21795124,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/pointed_ear_left.png",
+   "size": 15830,
+   "offset": 21795546,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/pointed_ear_right.png",
+   "size": 20395,
+   "offset": 21811376,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/potion_pouch.png",
+   "size": 100396,
+   "offset": 21831771,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/side_lock_left.png",
+   "size": 84012,
+   "offset": 21932167,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/side_lock_right.png",
+   "size": 90998,
+   "offset": 22016179,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/queri_lilibit/parts/torso_skirt.png",
+   "size": 227374,
+   "offset": 22107177,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/models/registry.json",
+   "size": 341,
+   "offset": 22334551,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/scene/bg_01_sky_horizon.png",
+   "size": 1118791,
+   "offset": 22334892,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/scene/bg_02_mid_buildings_street.png",
+   "size": 1900852,
+   "offset": 23453683,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/scene/bg_03_street_props.png",
+   "size": 954178,
+   "offset": 25354535,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/scene/bg_04_tree_canopy.png",
+   "size": 889827,
+   "offset": 26308713,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/assets/scene/bg_05_fg_botanicals.png",
+   "size": 756151,
+   "offset": 27198540,
+   "unpacked": false
+  },
+  {
+   "path": "/dist/index.html",
+   "size": 25667,
+   "offset": 28886053,
+   "unpacked": false
+  },
+  {
+   "path": "/electron/main.cjs",
+   "size": 61029,
+   "offset": 28911720,
+   "unpacked": false
+  },
+  {
+   "path": "/electron/preload.cjs",
+   "size": 2423,
+   "offset": 28972749,
+   "unpacked": false
+  },
+  {
+   "path": "/electron/vbridgerServer.cjs",
+   "size": 40285,
+   "offset": 28975172,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/browser.js",
+   "size": 176,
+   "offset": 1183,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/index.js",
+   "size": 796,
+   "offset": 1359,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/buffer-util.js",
+   "size": 3555,
+   "offset": 2155,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/constants.js",
+   "size": 503,
+   "offset": 5710,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/event-target.js",
+   "size": 7321,
+   "offset": 6213,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/extension.js",
+   "size": 6183,
+   "offset": 13534,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/limiter.js",
+   "size": 1034,
+   "offset": 19717,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/permessage-deflate.js",
+   "size": 14626,
+   "offset": 20751,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/receiver.js",
+   "size": 18201,
+   "offset": 35377,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/sender.js",
+   "size": 16962,
+   "offset": 53578,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/stream.js",
+   "size": 4204,
+   "offset": 70540,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/subprotocol.js",
+   "size": 1498,
+   "offset": 74744,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/validation.js",
+   "size": 3903,
+   "offset": 76242,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/websocket-server.js",
+   "size": 17167,
+   "offset": 80145,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/lib/websocket.js",
+   "size": 39737,
+   "offset": 97312,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/LICENSE",
+   "size": 1183,
+   "offset": 0,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/package.json",
+   "size": 1385,
+   "offset": 137049,
+   "unpacked": false
+  },
+  {
+   "path": "/node_modules/ws/wrapper.mjs",
+   "size": 554,
+   "offset": 138434,
+   "unpacked": false
+  },
+  {
+   "path": "/package.json",
+   "size": 427,
+   "offset": 29015457,
+   "unpacked": false
+  }
+ ]
+}
