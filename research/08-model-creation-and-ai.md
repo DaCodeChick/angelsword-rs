@@ -13,7 +13,7 @@ The name "CutieLab" and marketing-adjacent strings do not correspond to any crea
 Model authoring is **out-of-app**: the user supplies an external package, which the app validates and imports. Two consumption formats (doc 04 §5):
 
 1. **ZIP bundle** (`CutieLab Model Archive`) or **folder** picked via native dialog — Electron path (main.cjs:1161–1341).
-2. **Folder picker in web fallback** (`<input webkitdirectory>`, index.beauty.js:8183–8240).
+2. **Folder picker in web fallback** (`<input webkitdirectory>`, index.beauty.js:7904–7960 — `de.files` processing at 7904; anchor corrected in the final correction pass, closure-audit REG-1).
 
 A package must contain `manifest.json` (≤4 MB) + `parts/` directory; layers 3..120 (web path) with the schema documented in doc 04. Optional extras: `angleRigFile` JSON (sanitized by `sanitizeAngleRigObject`, main.cjs:434), `mouthSprites` sprite sheets, `customToggles` with SFX (`{startup, idle, end}` audio files, extensions `.mp3/.wav/.ogg`).
 

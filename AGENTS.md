@@ -29,8 +29,7 @@ narrow scope; they never relax the rules below.
   - Files inside this repository: repository-relative (e.g., `research/09-frame-output-and-spout.md`).
   - External reference material: reference-root-relative (define the reference root once per
     document with a `~/`-relative prefix).
-- Executable tooling that requires absolute paths must resolve the home directory at runtime
-  (e.g., environment expansion), never by hardcoding.
+- Executable tooling that requires absolute paths must resolve home-relative paths at runtime using the language's appropriate path-expansion mechanism (e.g., `pathlib.Path.expanduser()` or `os.path.expanduser()` in Python — a leading `~` in a literal is **not** expanded by standard file operations). Never hardcode personal absolute paths; prefer repository-relative paths or a configurable reference-root argument.
 - Sanitize captured command output, stack traces, environment dumps, and tool output before
   persisting them to any artifact.
 - When reporting a privacy violation, describe its location and category without reproducing

@@ -6,7 +6,7 @@ Citations: `work/beautified/index.beauty.js`. The avatar has **no skeletal anima
 
 ## 1. Spring primitives (class `$e`, line 3172–3186) — corrected during reconciliation (audit AUD-H2)
 
-`constructor(stiffness = 120, damping = 12, maxAbs = 2.2)`. Fields: `value`, `velocity`, `target`. `step(target, dt)`:
+`constructor(stiffness = 120, damping = 12, maxAbs = 2.2)`. Stored fields: `value`, `velocity` (declared via `u(this, …)`) plus `stiffness`, `damping`, `maxAbs` (assigned in the constructor); **`target` is not a stored field** — it is the per-call first argument of `step(target, dt, s)` (corrected in the final correction pass, closure-audit REG-2). `step(target, dt, s)`:
 
 ```
 dt  = min(dt, 0.033)                                  // dt clamp
@@ -18,7 +18,7 @@ if (|value| > maxAbs) { value = ±maxAbs; velocity *= -0.22 }  // hard stop + bo
 
 So the third parameter is a **hard amplitude bound with a −0.22 restitution factor** (overshoot clamps and the velocity reverses at 22%), *not* "mass/scale" as the earlier note claimed. `kick(v)` adds `v` directly to `velocity`. The integrator is semi-implicit (symplectic) Euler with a 33 ms dt clamp.
 
-Instantiated in the physics class `tn` (3187) with per-body-part constants at 3189–3223 — **35 springs** (corrected count; the earlier "~20" was wrong and the audit's 33 was also slightly low). Examples: `ahogeX (148, 5.8, 2.4)`, `ahogeY (165, 6.4, 1.8)`, `pigtailL (86, 6.2, 2.1)`, `pigtailR (84, 6.1, 2.1)` (corrected — audit AUD-L11 had this right, earlier doc omitted), `pigtailY (104, 7, 1.6)`, `tie (112, 7.2, 1.6)`, `irisJigX (260, 14, .45)`. Full set: ahoge X/Y; bunch-holder `bh` mid/tip X/Y; backdrop-group mid/tip/Y; side-lock L/R mid+tip; hair tie; pigtail L/R/Y; iris jiggle X/Y; cloth jiggle X/Y; lash bounce L/R; ears L/R; wings L/R; capelet X/Y; pouch X/Y; skirt X/Y; bodyYaw; bodyRoll.
+Instantiated in the physics class `tn` (3187) with per-body-part constants at 3189–3223 — **35 springs** (corrected count; the earlier "~20" was wrong and the audit's 33 was also slightly low). Examples: `ahogeX (148, 5.8, 2.4)`, `ahogeY (165, 6.4, 1.8)`, `pigtailL (86, 6.2, 2.1)` (3202), `pigtailR (84, 6.1, 2.1)` (3203 — exact per-line anchors verified in the final correction pass), `pigtailY (104, 7, 1.6)`, `tie (112, 7.2, 1.6)`, `irisJigX (260, 14, .45)`. Full set: ahoge X/Y; bunch-holder `bh` mid/tip X/Y; backdrop-group mid/tip/Y; side-lock L/R mid+tip; hair tie; pigtail L/R/Y; iris jiggle X/Y; cloth jiggle X/Y; lash bounce L/R; ears L/R; wings L/R; capelet X/Y; pouch X/Y; skirt X/Y; bodyYaw; bodyRoll.
 
 ## 2. Physics system (class `tn`, 3187–3347)
 
@@ -26,6 +26,7 @@ Instantiated in the physics class `tn` (3187) with per-body-part constants at 31
 - **triggerGust(v)** (3242): kicks ~8 springs with scaled impulses (e.g. `ahogeXSpring.kick(v*5.2)`, `pigtailL.kick(v*4.4)`); UI "gust" button fires `triggerGust(1.05)` + ear twitch (8377).
 - **Ear twitch**: autonomous timer `4.8 + rand*5.8 s`, random ear, `kick(4.2)` (3265).
 - **Jump impulses** `triggerJumpImpulse(t)` (3247): lands/kicks every spring with signed coefficients (bhMidY −4.5×, bhTipY −6.8×, bgY −5.2×, ahogeY −7.2×, pouchY −6.4×, etc.), plus random horizontal noise `(rand−.5)·|t|·2.5` on bhTipX. Ear twitch `triggerEarTwitch()` (3244): `earL.kick(6.5)`, `earR.kick(-5.8)`, ahoge kicks.
+- **Blink-driven jiggle kicks** (added in the final correction pass, closure-audit REG-7 / D-8 residue): `tn.update` computes finite-difference rates of its motion inputs against per-channel previous-value state (3254–3262): head yaw/pitch/roll, `walkX`, root Y, gaze X/Y, and eye-open L/R — each `rate = (current − prev)/dt` with the prev-state refreshed at the end of the block. On a fast blink — per side, `eyeOpen > 0.72 && blinkRate > 3.5` (3263) — it kicks `lashBncL/R.kick(min(3.5, rate·0.28))` and `clJigY.kick(min(2.8, rate·0.22))` (cloth jiggle Y receives the impulse from both sides). So blinking produces visible lash/cloth jiggle impulses; the head/walk/gaze rates feed the same per-frame block as feedforward state.
 - Physics output record includes `pigtailLX/pigtailRX/pigtailY`, `windStrength`, `bangsY`, `ahogeX/Y`, `earL/RAngle`, `breathPhase` etc. (3321–3323 + consumers at 5743).
 
 ## 3. Jump state machine (class `Ln`, 4802–4830)

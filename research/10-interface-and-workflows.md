@@ -6,7 +6,7 @@ Sources: `resources/extracted/dist/index.html` (UI shell) and `work/beautified/i
 
 ## 1. Layout
 
-Single full-window canvas (`f`) with an overlay control drawer (`Me`, collapsible via chevron `Fe` and status badges `btn-spout-badge`/`btn-vbridger-badge`, 8163–8170), a splash overlay with progress text driven by `a(percent, label)` ("Loading Queri Lilibit…" 58% → "Preparing Studio Stage…" 92% → "Ready — Click anywhere or wait a moment…" 100%, 7878–7887), a bottom-left live HUD rebuilt at runtime (`te.replaceChildren()`, rows HeadX/HeadY/HeadZ/Gaze/EyeL-R/MouthOpen/Form-Fun/MouthX/Brows/Viseme updated every ~95 ms, 8940–8958, 9017–9023), and a top status chip cluster (scene chip, tracking chip `D`/`oe`, Spout chip `Bt`/`C`, mic level bar `qt`).
+Single full-window canvas (`f`) with an overlay control drawer (`Me`, collapsible via chevron `Fe` and status badges `btn-spout-badge`/`btn-vbridger-badge`, 7967 — anchor corrected in the final correction pass, closure-audit REG-1), a splash overlay with progress text driven by `a(percent, label)` ("Loading Queri Lilibit…" 58% → "Preparing Studio Stage…" 92% → "Ready — Click anywhere or wait a moment…" 100%, 7868–7876 — anchor corrected, REG-1; `Math.max(250, 1650 − n)` at 7874), a bottom-left live HUD rebuilt at runtime (`te.replaceChildren()`, rows HeadX/HeadY/HeadZ/Gaze/EyeL-R/MouthOpen/Form-Fun/MouthX/Brows/Viseme updated every ~95 ms, 8940–8958, 9017–9023), and a top status chip cluster (scene chip, tracking chip `D`/`oe`, Spout chip `Bt`/`C`, mic level bar `qt`).
 
 ## 2. Control groups (Verified)
 
@@ -14,9 +14,9 @@ Single full-window canvas (`f`) with an overlay control drawer (`Me`, collapsibl
 - **Scene**: toggle `dt` switches street ↔ transparent (OBS) (8117–8119); transparent mode adds a CSS checkerboard (QA hook variants dark/light, 8899–8903).
 - **Expressions**: chip row `Xe` (`data-expr`) → `Li(name)` sets preset + active classes (7668–7671).
 - **Basic toggles**: `Ye` buttons (`data-toggle`) → `ui()` with per-model hiding; "Reset FX" button `Ve` (8126–8131).
-- **Custom toggles**: dynamically built from manifest (`Ki()`, 7689–7744) with style classes, hotkey `<em>` labels (⇧ normalization), exclusive-group tooltips.
+- **Custom toggles**: dynamically built from manifest (`Ki()`, 7763–7800 — anchor corrected to match docs 03/04/06, closure-audit REG-1) with style classes, hotkey `<em>` labels (⇧ normalization), exclusive-group tooltips.
 - **Model management**: two `<select>`s (built-in + imported merged, "(Imported)" suffix) `Je`/`lt`; Import ZIP (`at`/`et`) and Import Folder (`We`) buttons; Remove button `A` shown only for imported models (7654–7666, 8132–8160).
-- **Audio**: volume slider `V` (0–100%), mute `Ne` (🔇/🔉/🔊 thresholds: muted or 0 → 🔇, <45% → 🔉, else 🔊, 7680–7686).
+- **Audio**: volume slider `V` (0–100%), mute `Ne` (🔇/🔉/🔊 thresholds: muted or 0 → 🔇, <45% → 🔉, else 🔊, 7689 — anchor corrected, closure-audit REG-1).
 - **Physics**: wind toggle `Ls` (also scales `wingFlutterScale` 1↔0.25), breathing toggle `vs` (persisted), gust+ear-twitch button `No` (8121–8125, 8095–8115, 8377).
 - **Tracking panel**: mode select `Se`; per-mode sub-panels shown/hidden by `so()` (8258–8260):
   - VBridger: port field + Apply (`Bs`), auto-approve (`Ut`), status text;
@@ -45,7 +45,7 @@ Manual-override sliders + viseme buttons (toggle semantics: pressing the active 
 
 ## 4. Status/telemetry surface
 
-`getStats()` (8933–8956) exposes appName "AS Adventurer CutieLab", model id/name, backdrop mode, model count, layer count, scene visibility, current camera, `isReceivingLive`, audio status, jump state, mouth sensitivities, and full current tracking frame — the shape of an automated smoke test.
+`getStats()` (8921–8944 — anchor corrected, closure-audit REG-1) exposes appName "AS Adventurer CutieLab", model id/name, backdrop mode, model count, layer count, scene visibility, current camera, `isReceivingLive`, audio status, jump state, mouth sensitivities, and full current tracking frame — the shape of an automated smoke test.
 
 ## 5. URL/environment configuration
 
