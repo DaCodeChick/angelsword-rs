@@ -28,4 +28,4 @@ Main process (`main.cjs`, 1,564 lines) owns the window (context-isolated, sandbo
 
 - Everything classified **Verified** was confirmed by two independent artifacts (e.g., main.cjs ↔ spout_sender.py protocol constants; asar ↔ extracted tree) or by direct inspection of shipped source.
 - No runtime behavior was observed; all dynamic claims (fps, spring feel, delegate choice) remain source-derived/inferred and are flagged as such.
-- Reference root was never modified; all artifacts live under `research/` and `work/` in `/Users/schala/Documents/GitHub/angelsword-rs/`.
+- Reference root was never modified; all artifacts live under `research/` and `work/` in `~/Documents/GitHub/angelsword-rs/`.

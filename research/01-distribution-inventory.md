@@ -1,6 +1,6 @@
 # 01 — Distribution Inventory
 
-All paths reference-relative to `/Users/schala/Downloads/AS_Adventurer_CutieLab_v1.0.0_Windows_x64`.
+All paths reference-relative to `~/Downloads/AS_Adventurer_CutieLab_v1.0.0_Windows_x64`.
 Full byte-level listing: `work/analysis/inventory_full.txt`; asar table: `work/analysis/asar_files.json`.
 
 ## 1. Top level (Electron distribution root)

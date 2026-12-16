@@ -1,6 +1,6 @@
 # AS Adventurer CutieLab v1.0.0 — Research Index
 
-Reference root (immutable, read-only): `/Users/schala/Downloads/AS_Adventurer_CutieLab_v1.0.0_Windows_x64`
+Reference root (immutable, read-only): `~/Downloads/AS_Adventurer_CutieLab_v1.0.0_Windows_x64`
 Reference-relative paths below are relative to this root.
 
 Research workspace (outside reference root):

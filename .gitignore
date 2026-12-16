@@ -24,4 +24,5 @@ rustc-ice-*.txt
 #.idea/
 
 .DS_Store
+audit/artifacts/
 work/beautified/
